@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>http://localhost:8097/</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/pool.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/darts.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/leagues.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/menus</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/live-sport.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/groups.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/cue-care.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/about.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/faq.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/gallery.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/gallery-ladies-tournament.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/gallery-darts-tournament.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/gallery-highlights.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/book.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/contact.html</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>http://localhost:8097/events.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/pool.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/darts.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/leagues.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/menus</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/live-sport.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/groups.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/cue-care.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/about.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/faq.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/gallery.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/gallery-ladies-tournament.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/gallery-darts-tournament.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/gallery-highlights.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/book.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/contact.html</loc><lastmod>2026-10-13</lastmod></url>
+<url><loc>http://localhost:8095/events.html</loc><lastmod>2026-10-13</lastmod></url>
 </urlset>

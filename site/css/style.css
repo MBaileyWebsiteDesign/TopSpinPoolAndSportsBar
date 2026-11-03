@@ -59,7 +59,20 @@ p { margin: 0 0 1em; }
   .menu { gap: 0; }
   .menu a { padding: 8px 6px; font-size: .9rem; }
 }
-@media (max-width: 1240px) {
+.menu .nav-short { display: none; }
+/* Tablet landscape / small laptop (1000-1240px): still the full menu, compact. */
+@media (min-width: 1000px) and (max-width: 1240px) {
+  .nav { gap: 8px; }
+  .brand img { width: 38px; height: 38px; }
+  .brand span { font-size: 1.15rem; }
+  .brand small { display: none; }
+  .menu { gap: 0; }
+  .menu a { padding: 8px 5px; font-size: .84rem; }
+  .nav .btn-book { min-height: 40px; padding: 0 14px; font-size: .95rem; }
+  .menu .nav-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .menu .nav-short { display: inline; }
+}
+@media (max-width: 999px) {
   .menu-toggle { display: inline-grid; place-items: center; }
   .menu { position: fixed; inset: 70px 0 auto 0; flex-direction: column; align-items: stretch; background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 16px 18px; gap: 2px; display: none; max-height: calc(100vh - 70px); overflow: auto; }
   .menu.open { display: flex; }

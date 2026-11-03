@@ -97,7 +97,10 @@ const BUSINESS_LD = {
 
 function page({ file, navFile, crumbParent, title, description, h1, eyebrow, lead, heroImg, body, ld = [], heroButtons = true, full = false }) {
   const canonical = SITE ? `${SITE}/${pathOf(file)}` : "";
-  const navHtml = NAV.map(([href, label]) => `<li><a href="${href}"${href === (navFile || file) ? ' aria-current="page"' : ""}>${label}</a></li>`).join("");
+  // Long labels get a short form for the compact full menu (1000-1240px, see style.css).
+  const SHORT = { "Leagues & Tournaments": "Leagues" };
+  const navLabel = (l) => SHORT[l] ? `<span class="nav-full">${l}</span><span class="nav-short" aria-hidden="true">${SHORT[l]}</span>` : l;
+  const navHtml = NAV.map(([href, label]) => `<li><a href="${href}"${href === (navFile || file) ? ' aria-current="page"' : ""}>${navLabel(label)}</a></li>`).join("");
   const crumbItems = [["Home", SITE ? `${SITE}/` : undefined], ...(crumbParent ? [[crumbParent[0], SITE ? `${SITE}/${crumbParent[1]}` : undefined]] : []), [h1.replace(/<[^>]+>/g, ""), canonical || undefined]];
   const crumbs = file === "index.html" ? null : { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbItems.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) };
   const lds = [BUSINESS_LD, ...ld, crumbs].filter(Boolean).map((x) => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n");
