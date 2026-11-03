@@ -17,23 +17,23 @@
 - Facilities: car park, dogs allowed, family friendly, smoking area, real ale, live music
 
 ## Pages
-- [Top Spin Pool and Sports Bar](http://localhost:8095/): Pool tables, Chinese pool, six free dartboards and live sport on big screens. Top Spin is a first-floor pool and sports bar on Lodge Road, Southampton SO14.
-- [Pool Tables & Prices in Southampton](http://localhost:8095/pool.html): Pool table prices at Top Spin Southampton: standard tables £10/hour, match tables £12/hour, 2 hours for £18, monthly membership £40. English and Chinese pool tables.
-- [Free Darts in Southampton](http://localhost:8095/darts.html): Play darts for free at Top Spin, Southampton. Six quality dartboards, house darts to borrow, and two darts teams with league and practice nights on Mondays and Thursdays.
-- [Pool Leagues & Tournaments in Southampton](http://localhost:8095/leagues.html): Join the Top Spin Singles League (five divisions, Premier to Division 5), weekly open pool tournaments, seasonal leagues, handicap nights and team events in Southampton.
-- [Food & Drink](http://localhost:8095/menus): The Top Spin bar menu: 14-inch pizzas for £12 (ideal for 2), chicken burgers, cheeseburgers, jumbo hot dogs and chips, plus real ale. Food served during opening hours.
-- [Live Sport in Southampton](http://localhost:8095/live-sport.html): Watch live sport on the big screens at Top Spin, Southampton: Sky Sports, TNT Sports, football, rugby, cricket, racing and terrestrial TV, with food, drinks and pool.
-- [Group Bookings, Team Nights & Private Events](http://localhost:8095/groups.html): Plan a group night out, team night or mini-tournament at Top Spin in Southampton. Block-book pool tables, add food and pitchers, and set custom formats and prizes.
-- [Cue Re-tipping & Pool Ball Cleaning in Southampton](http://localhost:8095/cue-care.html): Professional cue re-tipping (£25, or £15 with your own tip), tip shaping and pool ball cleaning (£2 a session) at Top Spin Pool and Sports Bar, Southampton.
-- [About Top Spin](http://localhost:8095/about.html): About Top Spin Pool and Sports Bar, Southampton: pool and Chinese pool tables, dartboards, big-screen sport, food, real ale, car park, dogs allowed and family friendly.
-- [FAQs](http://localhost:8095/faq.html): Answers about Top Spin Southampton: opening hours, pool table prices, Chinese pool, free darts, membership, leagues, live sport, food, parking and group bookings.
-- [Gallery](http://localhost:8095/gallery.html): Photo albums from Top Spin Southampton: the Ladies Tournament, the Darts Tournament and highlights from tournaments and social play. 321 photos.
-- [Ladies Pool Tournament Photos](http://localhost:8095/gallery-ladies-tournament.html): Photos from the Ladies' Pool Competition at Top Spin, held on 26 September 2026. 121 photos from Top Spin Pool and Sports Bar, Lodge Road, Southampton.
-- [Darts Tournament Photos](http://localhost:8095/gallery-darts-tournament.html): Photos from the darts event at Top Spin on 26 September 2026. 53 photos from Top Spin Pool and Sports Bar, Lodge Road, Southampton.
-- [Highlights: Tournaments & Social Play](http://localhost:8095/gallery-highlights.html): A selection of photos from Top Spin's tournaments and social play. 147 photos from Top Spin Pool and Sports Bar, Lodge Road, Southampton.
-- [Book a Pool Table](http://localhost:8095/book.html): Book a pool table at Top Spin, Lodge Road, Southampton: Table 13, Match Tables 1-3 or the Chinese 8 Ball table. Pick a time online and pay at the bar.
-- [Contact & Directions](http://localhost:8095/contact.html): Contact Top Spin Pool and Sports Bar: 1st Floor, 88-90 Lodge Rd, Southampton SO14 6RF. Email info@TopSpinPoolAndSportsBar.co.uk or send an enquiry online.
-- [What's On](http://localhost:8095/events.html): Upcoming pool knockouts, leagues, darts competitions and events at Top Spin Pool and Sports Bar, Lodge Road, Southampton.
+- [Top Spin Pool and Sports Bar](http://localhost:8094/): Pool tables, Chinese pool, six free dartboards and live sport on big screens. Top Spin is a first-floor pool and sports bar on Lodge Road, Southampton SO14.
+- [Pool Tables & Prices in Southampton](http://localhost:8094/pool.html): Pool table prices at Top Spin Southampton: standard tables £10/hour, match tables £12/hour, 2 hours for £18, monthly membership £40. English and Chinese pool tables.
+- [Free Darts in Southampton](http://localhost:8094/darts.html): Play darts for free at Top Spin, Southampton. Six quality dartboards, house darts to borrow, and two darts teams with league and practice nights on Mondays and Thursdays.
+- [Pool Leagues & Tournaments in Southampton](http://localhost:8094/leagues.html): Join the Top Spin Singles League (five divisions, Premier to Division 5), weekly open pool tournaments, seasonal leagues, handicap nights and team events in Southampton.
+- [Food & Drink](http://localhost:8094/menus): The Top Spin bar menu: 14-inch pizzas for £12 (ideal for 2), chicken burgers, cheeseburgers, jumbo hot dogs and chips, plus real ale. Food served during opening hours.
+- [Live Sport in Southampton](http://localhost:8094/live-sport.html): Watch live sport on the big screens at Top Spin, Southampton: Sky Sports, TNT Sports, football, rugby, cricket, racing and terrestrial TV, with food, drinks and pool.
+- [Group Bookings, Team Nights & Private Events](http://localhost:8094/groups.html): Plan a group night out, team night or mini-tournament at Top Spin in Southampton. Block-book pool tables, add food and pitchers, and set custom formats and prizes.
+- [Cue Re-tipping & Pool Ball Cleaning in Southampton](http://localhost:8094/cue-care.html): Professional cue re-tipping (£25, or £15 with your own tip), tip shaping and pool ball cleaning (£2 a session) at Top Spin Pool and Sports Bar, Southampton.
+- [About Top Spin](http://localhost:8094/about.html): About Top Spin Pool and Sports Bar, Southampton: pool and Chinese pool tables, dartboards, big-screen sport, food, real ale, car park, dogs allowed and family friendly.
+- [FAQs](http://localhost:8094/faq.html): Answers about Top Spin Southampton: opening hours, pool table prices, Chinese pool, free darts, membership, leagues, live sport, food, parking and group bookings.
+- [Gallery](http://localhost:8094/gallery.html): Photo albums from Top Spin Southampton: the Ladies Tournament, the Darts Tournament and highlights from tournaments and social play. 321 photos.
+- [Ladies Pool Tournament Photos](http://localhost:8094/gallery-ladies-tournament.html): Photos from the Ladies' Pool Competition at Top Spin, held on 26 September 2026. 121 photos from Top Spin Pool and Sports Bar, Lodge Road, Southampton.
+- [Darts Tournament Photos](http://localhost:8094/gallery-darts-tournament.html): Photos from the darts event at Top Spin on 26 September 2026. 53 photos from Top Spin Pool and Sports Bar, Lodge Road, Southampton.
+- [Highlights: Tournaments & Social Play](http://localhost:8094/gallery-highlights.html): A selection of photos from Top Spin's tournaments and social play. 147 photos from Top Spin Pool and Sports Bar, Lodge Road, Southampton.
+- [Book a Pool Table](http://localhost:8094/book.html): Book a pool table at Top Spin, Lodge Road, Southampton: Table 13, Match Tables 1-3 or the Chinese 8 Ball table. Pick a time online and pay at the bar.
+- [Contact & Directions](http://localhost:8094/contact.html): Contact Top Spin Pool and Sports Bar: 1st Floor, 88-90 Lodge Rd, Southampton SO14 6RF. Email info@TopSpinPoolAndSportsBar.co.uk or send an enquiry online.
+- [What's On](http://localhost:8094/events.html): Upcoming pool knockouts, leagues, darts competitions and events at Top Spin Pool and Sports Bar, Lodge Road, Southampton.
 
 ## Social
 - facebook: https://www.facebook.com/TopspinPoolandsports

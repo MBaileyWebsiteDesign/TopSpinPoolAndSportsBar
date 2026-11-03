@@ -51,7 +51,7 @@ const pathOf = (file) => (file === "index.html" ? "" : PRETTY[file] || file);
 const prettyLinks = (html) => html.replace(/href="(menus\.html)(#[^"]*)?"/g, (m, f, h) => `href="${PRETTY[f]}${h || ""}"`);
 
 const NAV = [
-  ["index.html", "Home"], ["pool.html", "Pool & Prices"], ["cue-care.html", "Cue Care"], ["darts.html", "Darts"], ["leagues.html", "Leagues & Tournaments"],
+  ["pool.html", "Pool & Prices"], ["cue-care.html", "Cue Care"], ["darts.html", "Darts"], ["leagues.html", "Leagues & Tournaments"],
   ["menus.html", "Food & Drink"], ["events.html", "What's On"], ["live-sport.html", "Live Sport"], ["gallery.html", "Gallery"], ["contact.html", "Contact"],
 ];
 
@@ -141,7 +141,7 @@ ${lds}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="index.html"><img src="${LOGO}" alt="Top Spin logo" width="44" height="44"><span>Top Spin<small>POOL &amp; SPORTS BAR</small></span></a>
+    <a class="brand" href="index.html" aria-label="Top Spin Pool and Sports Bar - home"><img src="${LOGO}" alt="Top Spin logo" width="44" height="44"><span>Top Spin<small>POOL &amp; SPORTS BAR</small></span></a>
     <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu">☰</button>
     <ul class="menu" id="menu">${navHtml}<li class="menu-book"><a href="${BOOK_URL}">Book a table</a></li></ul>
     <a class="btn btn-primary btn-book" href="${BOOK_URL}">Book</a>

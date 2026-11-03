@@ -50,7 +50,7 @@ Fields are defined in `site/js/forms.js` and checked again in `server/src/routes
 
 ## Pages
 
-Home, Pool & Prices, Cue Care, Darts, Leagues & Tournaments, Food & Drink (/menus, file menus.html), What's On, Live Sport, Groups, Cue Care, About, FAQ, Gallery (+ 3 album pages: Ladies Tournament, Darts Tournament, Highlights), Contact, 404.
+Home (logo link, not in the menu), Pool & Prices, Cue Care, Darts, Leagues & Tournaments, Food & Drink (/menus, file menus.html), What's On, Live Sport, Groups, Cue Care, About, FAQ, Gallery (+ 3 album pages: Ladies Tournament, Darts Tournament, Highlights), Contact, 404.
 
 ## Decisions made so far (keep these)
 
