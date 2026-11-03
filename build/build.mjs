@@ -45,9 +45,14 @@ const LOGO = `https://static.wixstatic.com/media/${P.logo}/v1/fit/w_192,h_192,al
 const HOURS = [["Monday", "11:00", "00:00"], ["Tuesday", "11:00", "00:00"], ["Wednesday", "11:00", "00:00"], ["Thursday", "11:00", "00:00"], ["Friday", "11:00", "00:00"], ["Saturday", "11:00", "00:00"], ["Sunday", "11:00", "22:00"]];
 const hoursTable = () => `<table class="hours"><caption class="sr-only">Opening hours</caption><tbody>${HOURS.map(([d, o, c]) => `<tr><th scope="row">${d}</th><td>${o} – ${c === "00:00" ? "midnight" : c}</td></tr>`).join("")}</tbody></table>`;
 
+// Pages served without ".html" (nginx tries $uri.html): menus.html is linked and indexed as /menus.
+const PRETTY = { "menus.html": "menus" };
+const pathOf = (file) => (file === "index.html" ? "" : PRETTY[file] || file);
+const prettyLinks = (html) => html.replace(/href="(menus\.html)(#[^"]*)?"/g, (m, f, h) => `href="${PRETTY[f]}${h || ""}"`);
+
 const NAV = [
-  ["index.html", "Home"], ["pool.html", "Pool & Prices"], ["darts.html", "Darts"], ["leagues.html", "Leagues & Tournaments"],
-  ["food-drink.html", "Food & Drink"], ["events.html", "What's On"], ["live-sport.html", "Live Sport"], ["gallery.html", "Gallery"], ["contact.html", "Contact"],
+  ["index.html", "Home"], ["pool.html", "Pool & Prices"], ["cue-care.html", "Cue Care"], ["darts.html", "Darts"], ["leagues.html", "Leagues & Tournaments"],
+  ["menus.html", "Food & Drink"], ["events.html", "What's On"], ["live-sport.html", "Live Sport"], ["gallery.html", "Gallery"], ["contact.html", "Contact"],
 ];
 
 const ICON = {
@@ -91,7 +96,7 @@ const BUSINESS_LD = {
 };
 
 function page({ file, navFile, crumbParent, title, description, h1, eyebrow, lead, heroImg, body, ld = [], heroButtons = true, full = false }) {
-  const canonical = SITE ? `${SITE}/${file === "index.html" ? "" : file}` : "";
+  const canonical = SITE ? `${SITE}/${pathOf(file)}` : "";
   const navHtml = NAV.map(([href, label]) => `<li><a href="${href}"${href === (navFile || file) ? ' aria-current="page"' : ""}>${label}</a></li>`).join("");
   const crumbItems = [["Home", SITE ? `${SITE}/` : undefined], ...(crumbParent ? [[crumbParent[0], SITE ? `${SITE}/${crumbParent[1]}` : undefined]] : []), [h1.replace(/<[^>]+>/g, ""), canonical || undefined]];
   const crumbs = file === "index.html" ? null : { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbItems.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) };
@@ -215,7 +220,7 @@ pages.push({
     ${card("trophy", "Leagues &amp; tournaments", "The Top Spin Singles League runs five divisions, from the Premier League to Division 5.", "leagues.html", "Join a league")}
     ${card("calendar", "What's on", "Weekly flyers, free comps, knockouts and grand finals. See what's coming up and enter.", "events.html", "See upcoming events")}
     ${card("tv", "Live sport", "Sky Sports, TNT Sports, football, rugby, cricket and racing on the big screens.", "live-sport.html")}
-    ${card("food", "Food &amp; drink", "14-inch pizzas made for sharing, burgers, hot dogs and chips, plus real ale at the bar.", "food-drink.html", "View the menu")}
+    ${card("food", "Food &amp; drink", "14-inch pizzas made for sharing, burgers, hot dogs and chips, plus real ale at the bar.", "menus.html", "View the menu")}
     ${card("group", "Groups &amp; team nights", "Block-book tables, host a team night or run your own mini-tournament.", "groups.html", "Plan your night")}
     ${card("wrench", "Cue care", "Full re-tips from £25 (£15 with your own tip), tip shaping and £2 ball cleaning.", "cue-care.html", "Book your cue in")}
   </div>
@@ -377,7 +382,7 @@ pages.push({
 const pizza = (name, mid) => `<div class="menu-item"><img src="${img(mid, 168, 168)}" alt="${name} pizza (illustration)" loading="lazy"><div><h3>14" ${name}</h3><p>Ideal for 2 people</p></div><span class="p">£12</span></div>`;
 const plate = (name, mid) => `<div class="menu-item"><img src="${img(mid, 168, 168)}" alt="${name} (illustration)" loading="lazy"><div><h3>${name}</h3></div><span class="p ask">Price at the bar</span></div>`;
 pages.push({
-  file: "food-drink.html", heroImg: P.venue,
+  file: "menus.html", heroImg: P.venue,
   title: "Food & Drink | Pizza, Burgers & Bar Menu at Top Spin Southampton",
   description: "The Top Spin bar menu: 14-inch pizzas for £12 (ideal for 2), chicken burgers, cheeseburgers, jumbo hot dogs and chips, plus real ale. Food served during opening hours.",
   eyebrow: "Bar menu", h1: "Food &amp; drink", heroButtons: false,
@@ -705,14 +710,14 @@ const localise = (html) => html.replace(/https:\/\/static\.wixstatic\.com\/media
   missing.set(name, u);
   return u;
 });
-for (const p of pages) writeFileSync(new URL(p.file, OUT), localise(page(p)));
+for (const p of pages) writeFileSync(new URL(p.file, OUT), prettyLinks(localise(page(p))));
 writeFileSync(new URL("./wix-images.json", import.meta.url), JSON.stringify([...missing].map(([name, url]) => ({ name, url })), null, 1) + "\n");
 if (missing.size) console.log(`${missing.size} images still load from Wix - run node build/localise-images.mjs`);
 
 // robots, sitemap, llms.txt
 const base = SITE || LIVE;
 writeFileSync(new URL("robots.txt", OUT), `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
-writeFileSync(new URL("sitemap.xml", OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.file !== "404.html").map((p) => `<url><loc>${base}/${p.file === "index.html" ? "" : p.file}</loc><lastmod>2026-10-13</lastmod></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync(new URL("sitemap.xml", OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.file !== "404.html").map((p) => `<url><loc>${base}/${pathOf(p.file)}</loc><lastmod>2026-10-13</lastmod></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(new URL("llms.txt", OUT), `# Top Spin Pool and Sports Bar
 
 > Pool hall and sports bar on the first floor at 88-90 Lodge Road, Southampton SO14 6RF, UK. English pool tables, Chinese pool tables, six free dartboards, live sport on big screens (Sky Sports, TNT Sports), food and drink, pool leagues and tournaments.
@@ -732,7 +737,7 @@ writeFileSync(new URL("llms.txt", OUT), `# Top Spin Pool and Sports Bar
 - Facilities: car park, dogs allowed, family friendly, smoking area, real ale, live music
 
 ## Pages
-${pages.filter((p) => p.file !== "404.html").map((p) => `- [${p.title.split(" | ")[0]}](${base}/${p.file === "index.html" ? "" : p.file}): ${p.description}`).join("\n")}
+${pages.filter((p) => p.file !== "404.html").map((p) => `- [${p.title.split(" | ")[0]}](${base}/${pathOf(p.file)}): ${p.description}`).join("\n")}
 
 ## Social
 ${Object.entries(SOCIAL).map(([k, u]) => `- ${k}: ${u}`).join("\n")}

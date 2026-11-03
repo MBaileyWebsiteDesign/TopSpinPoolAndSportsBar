@@ -50,11 +50,12 @@ Fields are defined in `site/js/forms.js` and checked again in `server/src/routes
 
 ## Pages
 
-Home, Pool & Prices, Darts, Leagues & Tournaments, Food & Drink, What's On, Live Sport, Groups, Cue Care, About, FAQ, Gallery (+ 3 album pages: Ladies Tournament, Darts Tournament, Highlights), Contact, 404.
+Home, Pool & Prices, Cue Care, Darts, Leagues & Tournaments, Food & Drink (/menus, file menus.html), What's On, Live Sport, Groups, Cue Care, About, FAQ, Gallery (+ 3 album pages: Ladies Tournament, Darts Tournament, Highlights), Contact, 404.
 
 ## Decisions made so far (keep these)
 
 - The new site does not use Wix at all (hosting, forms, booking).
+- Food & Drink lives at /menus (same address as the old site); /food-drink.html redirects there. Cue Care is in the top menu.
 - Six free dartboards (not two). Darts page shows the World Darts Championship wall plus a "Six boards, four spots" section: second double board, two single boards.
 - No shuffleboard anywhere.
 - Opening hours: Mon–Sat 11:00–midnight, Sunday 11:00–22:00, on separate lines.
