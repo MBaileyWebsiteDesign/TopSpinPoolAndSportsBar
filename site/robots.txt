@@ -16,4 +16,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://topspin-website.fly.dev/sitemap.xml
+Sitemap: http://localhost:8097/sitemap.xml
