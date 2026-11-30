@@ -197,10 +197,12 @@ const strip = `<div class="strip"><div class="wrap">
 </div></div>`;
 
 const offersSection = (alt = false) => `<section class="block${alt ? " alt" : ""}" id="offers"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Special offers</p><h2>More game time for less</h2><p>Discounted table rates and deals to make the most of your time at the tables. Ask the bar team to claim an offer.</p></div>
+  <div class="section-head"><p class="eyebrow">Special offers</p><h2>Deals &amp; weekly offers</h2><p>Table deals, happy hour and student nights to make the most of your time at Top Spin. Ask the bar team to claim an offer.</p></div>
   <div class="offers">
-    <div class="offer-card"><span class="offer-tag">Special offer</span><h3>2 hours on a standard table</h3><div class="offer-price">£18</div><p>Pay as you go for two hours on a standard table. Save £2 on two single hours.</p></div>
-    <div class="offer-card"><span class="offer-tag">Special offer</span><h3>1 hour of pool &amp; a 4-pint pitcher</h3><div class="offer-price">£25</div><p>An hour on the table and a 4-pint pitcher for the group.</p></div>
+    <div class="offer-card"><span class="offer-tag">Table deal</span><h3>2 hours on a standard table</h3><div class="offer-price">£18</div><p>Pay as you go for two hours on a standard table. Save £2 on two single hours.</p></div>
+    <div class="offer-card"><span class="offer-tag">Table deal</span><h3>1 hour of pool &amp; a 4-pint pitcher</h3><div class="offer-price">£25</div><p>An hour on the table and a 4-pint pitcher for the group.</p></div>
+    <div class="offer-card"><span class="offer-tag">Every Monday</span><h3>Happy hour, 4pm – 5pm</h3><div class="offer-price">50% off</div><p>Half price on all drinks every Monday between 4pm and 5pm.</p></div>
+    <div class="offer-card"><span class="offer-tag">Every Wednesday</span><h3>Student special</h3><div class="offer-price">20% off</div><p>20% off food, drinks and pool every Wednesday. Valid student ID required.</p></div>
   </div>
   <p class="note" style="margin-top:22px;max-width:760px">We're not currently taking online payments. Please visit us and speak to a member of the bar team.</p>
 </div></section>`;
@@ -242,8 +244,8 @@ pages.push({
   <div class="grid">
     <div class="card price-card"><h3>Standard table</h3><div class="price">£10<small>/ hour</small></div><p>Our standard tables, perfect for a casual game.</p></div>
     <div class="card price-card"><h3>Match table</h3><div class="price">£12<small>/ hour</small></div><p>Our match-spec tables.</p></div>
-    <div class="card price-card"><h3>Monthly membership</h3><div class="price">£40</div><p>Valid for one month. Includes the Cue Sense app to track and improve your game.</p></div>
-    <div class="card price-card feature"><span class="badge">Best value</span><h3>Yearly membership</h3><div class="price">£400</div><p>Valid for 12 months. Includes the Cue Sense app.</p></div>
+    <div class="card price-card"><h3>Monthly membership</h3><div class="price">£45</div><p>Valid for one month. Includes the Cue Sense app to track and improve your game.</p></div>
+    <div class="card price-card feature"><span class="badge">Best value</span><h3>Yearly membership</h3><div class="price">£450</div><p>Valid for 12 months. Includes the Cue Sense app.</p></div>
   </div>
   <p style="margin-top:22px"><a href="pool.html">Full prices and membership details</a></p>
 </div></section>
@@ -273,7 +275,7 @@ ${newsletter}`,
 pages.push({
   file: "pool.html", heroImg: P.tables,
   title: "Pool Tables & Prices in Southampton | Top Spin Pool and Sports Bar",
-  description: "Pool table prices at Top Spin Southampton: standard tables £10/hour, match tables £12/hour, 2 hours for £18, monthly membership £40. English and Chinese pool tables.",
+  description: "Pool table prices at Top Spin Southampton: standard tables £10/hour, match tables £12/hour, 2 hours for £18, monthly membership £45. English and Chinese pool tables.",
   eyebrow: "Pool tables", h1: "Pool tables &amp; prices",
   lead: "English pool on professional-grade tables, Chinese pool tables and match tables — pay as you go or become a member.",
   body: `<section class="block"><div class="wrap">
@@ -287,8 +289,8 @@ ${offersSection(true)}
 <section class="block" id="membership"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Membership</p><h2>Play more for less</h2><p>From casual play to ranking matches, membership is the best value if you're in regularly.</p></div>
   <div class="grid" style="max-width:760px">
-    <div class="card price-card"><h3>Monthly</h3><div class="price">£40</div><p>Valid for one month.</p></div>
-    <div class="card price-card feature"><span class="badge">Best value</span><h3>Yearly</h3><div class="price">£400</div><p>Valid for 12 months.</p></div>
+    <div class="card price-card"><h3>Monthly</h3><div class="price">£45</div><p>Valid for one month.</p></div>
+    <div class="card price-card feature"><span class="badge">Best value</span><h3>Yearly</h3><div class="price">£450</div><p>Valid for 12 months.</p></div>
   </div>
   <div class="card" style="max-width:760px;margin-top:18px"><span class="icon">${ICON.trophy}</span><h3>Includes the Cue Sense app</h3><p>Every membership gives you access to the Cue Sense app, where you can manage, monitor and improve your game.</p><div class="btns" style="margin-top:10px"><a class="btn btn-primary" href="${LEAGUE_APP}" rel="noopener">Open the Cue Sense app</a><a class="btn btn-ghost" href="${CUESENSE}" rel="noopener">About Cue Sense</a></div></div>
   <p class="note" style="margin-top:24px;max-width:760px">We're not currently taking online payments for tables or memberships. Please visit us and speak to a member of the bar team.</p>
@@ -304,7 +306,7 @@ ${offersSection(true)}
 </div></section>
 ${newsletter}`,
   ld: [{ "@context": "https://schema.org", "@type": "OfferCatalog", name: "Pool table prices", itemListElement: [
-    ["Standard table, 1 hour", 10], ["Standard table, 2 hours", 18], ["Match table, 1 hour", 12], ["1 hour of pool and a 4-pint pitcher", 25], ["Monthly membership (includes Cue Sense app access)", 40], ["Yearly membership (includes Cue Sense app access)", 400],
+    ["Standard table, 1 hour", 10], ["Standard table, 2 hours", 18], ["Match table, 1 hour", 12], ["1 hour of pool and a 4-pint pitcher", 25], ["Monthly membership (includes Cue Sense app access)", 45], ["Yearly membership (includes Cue Sense app access)", 450],
   ].map(([name, price]) => ({ "@type": "Offer", name, price, priceCurrency: "GBP" })) }],
 });
 
@@ -383,6 +385,7 @@ pages.push({
 
 // ---------- FOOD ----------
 const pizza = (name, mid) => `<div class="menu-item"><img src="${img(mid, 168, 168)}" alt="${name} pizza (illustration)" loading="lazy"><div><h3>14" ${name}</h3><p>Ideal for 2 people</p></div><span class="p">£12</span></div>`;
+const textItem = (name, desc = "") => `<div class="menu-item no-img"><div><h3>${name}</h3>${desc ? `<p>${desc}</p>` : ""}</div><span class="p ask">Price at the bar</span></div>`;
 const plate = (name, mid) => `<div class="menu-item"><img src="${img(mid, 168, 168)}" alt="${name} (illustration)" loading="lazy"><div><h3>${name}</h3></div><span class="p ask">Price at the bar</span></div>`;
 pages.push({
   file: "menus.html", heroImg: P.venue,
@@ -404,6 +407,11 @@ pages.push({
     ${plate("Chicken and chips", "d2bbc3_ca8b8deec62f49d4a0cf139ce0c6ad90~mv2.jpg")}
     ${plate("Chips", "d2bbc3_74733e9f403a4fd68c01514aa22e8055~mv2.jpg")}
     ${plate("Cheesy chips", "d2bbc3_ff3ef977cf3f4087bbfa1a62d562f446~mv2.jpg")}
+    ${textItem("Chicken burger &amp; chips")}
+    ${textItem("Cheeseburger &amp; chips")}
+  </div></div>
+  <div class="menu-section"><h2>Sausage baps</h2><div class="menu-items">
+    ${textItem("Sausage bap &amp; a tea or coffee", "A sausage bap served with a hot drink")}
   </div></div>
   <p class="muted small">Images are for illustration purposes only. Due to leagues or special occasions, food may finish an hour early.</p>
 </div></section>
@@ -411,6 +419,7 @@ pages.push({
   <div>
     <p class="eyebrow">At the bar</p><h2>Drinks</h2>
     <p>A full bar including real ale. Make it a night with our pool-and-pitcher deal: <strong>1 hour of pool and a 4-pint pitcher for £25</strong>.</p>
+    <p><strong>Monday happy hour:</strong> 50% off all drinks, 4pm – 5pm.<br><strong>Wednesday student special:</strong> 20% off food, drinks and pool (valid student ID required). <a href="pool.html#offers">See all offers</a>.</p>
     <h3 style="margin-top:28px">Food serving times</h3>
     ${hoursTable()}
   </div>
@@ -418,7 +427,8 @@ pages.push({
 </div></section>`,
   ld: [{ "@context": "https://schema.org", "@type": "Menu", name: "Top Spin bar menu", hasMenuSection: [
     { "@type": "MenuSection", name: "Pizzas", hasMenuItem: ["Margherita", "Vegetarian", "Pepperoni", "Meat Feast"].map((n) => ({ "@type": "MenuItem", name: `14" ${n}`, description: "Ideal for 2 people", offers: { "@type": "Offer", price: 12, priceCurrency: "GBP" } })) },
-    { "@type": "MenuSection", name: "Burgers & more", hasMenuItem: ["Chicken burger", "Cheeseburger", "Jumbo hot dog", "Chicken and chips", "Chips", "Cheesy chips"].map((n) => ({ "@type": "MenuItem", name: n })) },
+    { "@type": "MenuSection", name: "Burgers & more", hasMenuItem: ["Chicken burger", "Cheeseburger", "Jumbo hot dog", "Chicken and chips", "Chips", "Cheesy chips", "Chicken burger and chips", "Cheeseburger and chips"].map((n) => ({ "@type": "MenuItem", name: n })) },
+    { "@type": "MenuSection", name: "Sausage baps", hasMenuItem: ["Sausage bap and a tea or coffee"].map((n) => ({ "@type": "MenuItem", name: n })) },
   ] }],
 });
 
@@ -538,14 +548,15 @@ const FAQ = [
   ["What are your opening hours?", "Monday to Saturday 11:00 until midnight, and Sunday 11:00 to 22:00."],
   ["How much does a pool table cost?", "Standard tables are £10 an hour (or £18 for 2 hours) and match tables are £12 an hour. We also offer 1 hour of pool with a 4-pint pitcher for £25."],
   ["Do you have Chinese pool tables?", "Yes. Alongside our English pool tables we have Chinese pool tables."],
-  ["How much is membership?", "Membership is £40 a month or £400 for 12 months. Payments are currently taken at the bar, so please speak to a member of the team."],
+  ["Do you have any drinks deals or student discounts?", "Yes. Every Monday from 4pm to 5pm it's happy hour with 50% off all drinks, and every Wednesday students get 20% off food, drinks and pool with valid student ID."],
+  ["How much is membership?", "Membership is £45 a month or £450 for 12 months. Payments are currently taken at the bar, so please speak to a member of the team."],
   ["What do members get?", `Membership gives you access to the <a href="${LEAGUE_APP}" rel="noopener">Cue Sense app</a> to manage, monitor and improve your game. Find out more at <a href="${CUESENSE}" rel="noopener">cuesense.co.uk</a>.`],
   ["Can I pay online?", "Not at the moment. Please visit us and pay at the bar."],
   ["Is darts free?", "Yes. Our six dartboards are free to use and open to everyone. Bring your own darts or borrow a house set from behind the bar."],
   ["How do I join a pool league?", `The Top Spin Singles League has five divisions, from the Premier League to Division 5, and runs on <a href="${LEAGUE_APP}" rel="noopener">Cue Sense</a>. For our darts teams, ask at the bar or <a href="contact.html">send us a message</a>.`],
   ["Where are tournaments announced?", `All our tournaments are currently run through our <a href="${FB_GROUP}" rel="noopener">Facebook group</a>.`],
   ["Do you show live sport?", "Yes — Sky Sports, TNT Sports, football, rugby, cricket, the Racing Channel and terrestrial TV on the big screens."],
-  ["Do you serve food?", "Yes. 14\" pizzas (£12, ideal for 2), burgers, jumbo hot dogs, chicken and chips, and chips. Food may finish an hour early on league nights or special occasions."],
+  ["Do you serve food?", "Yes. 14\" pizzas (£12, ideal for 2), burgers, jumbo hot dogs, chicken and chips, chips, and a sausage bap with a tea or coffee. Food may finish an hour early on league nights or special occasions."],
   ["Can I book for a group or team night?", `Yes. We can block-book tables and help with custom formats and prizes. <a href="groups.html">Send a group enquiry</a>.`],
   ["Do you re-tip cues?", `Yes. A full re-tip is £25, or £15 if you supply the tip. We also do tip shaping and ball cleaning (£2 a session). <a href="cue-care.html">Request a slot</a>.`],
   ["Is there parking?", "Yes, there's a car park."],
@@ -731,12 +742,13 @@ writeFileSync(new URL("llms.txt", OUT), `# Top Spin Pool and Sports Bar
 - Phone: coming soon
 - Opening hours: Monday-Saturday 11:00-00:00; Sunday 11:00-22:00
 - Table prices: standard table £10/hour (£18 for 2 hours); match table £12/hour; 1 hour of pool + 4-pint pitcher £25
-- Membership: £40/month or £400/year (payment at the bar; no online payments yet). Membership includes access to the Cue Sense app (${LEAGUE_APP}) to manage, monitor and improve your game; more at ${CUESENSE}
+- Offers: Monday happy hour 50% off all drinks 4pm-5pm; Wednesday student special 20% off food, drinks and pool (valid student ID required)
+- Membership: £45/month or £450/year (payment at the bar; no online payments yet). Membership includes access to the Cue Sense app (${LEAGUE_APP}) to manage, monitor and improve your game; more at ${CUESENSE}
 - Darts: six boards, free to use; house darts available; two darts teams play Mondays and Thursdays
 - Leagues: Top Spin Singles League, five divisions (Premier League to Division 5), run on Cue Sense (${LEAGUE_APP})
 - Tournaments: announced in the Top Spin Facebook group (${FB_GROUP})
 - Cue care: full re-tip £25 (£15 with own tip), tip shaping, ball cleaning £2 per session
-- Food: 14" pizzas £12 (Margherita, Vegetarian, Pepperoni, Meat Feast), burgers, jumbo hot dog, chicken and chips, chips, cheesy chips
+- Food: 14" pizzas £12 (Margherita, Vegetarian, Pepperoni, Meat Feast), burgers (also with chips), jumbo hot dog, chicken and chips, chips, cheesy chips, sausage bap with tea or coffee
 - Facilities: car park, dogs allowed, family friendly, smoking area, real ale, live music
 
 ## Pages
