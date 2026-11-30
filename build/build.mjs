@@ -196,7 +196,7 @@ const strip = `<div class="strip"><div class="wrap">
   <div><strong>Get in touch</strong><span><a href="contact.html#contact-form">Send us a message</a></span></div>
 </div></div>`;
 
-const offersSection = (alt = false) => `<section class="block${alt ? " alt" : ""}" id="offers"><div class="wrap">
+const offersSection = (alt = false, payNote = true) => `<section class="block${alt ? " alt" : ""}" id="offers"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Special offers</p><h2>Deals &amp; weekly offers</h2><p>Table deals, happy hour and student nights to make the most of your time at Top Spin. Ask the bar team to claim an offer.</p></div>
   <div class="offers">
     <div class="offer-card"><span class="offer-tag">Table deal</span><h3>2 hours on a standard table</h3><div class="offer-price">£18</div><p>Pay as you go for two hours on a standard table. Save £2 on two single hours.</p></div>
@@ -204,7 +204,7 @@ const offersSection = (alt = false) => `<section class="block${alt ? " alt" : ""
     <div class="offer-card"><span class="offer-tag">Every Monday</span><h3>Happy hour, 4pm – 5pm</h3><div class="offer-price">50% off</div><p>Half price on all drinks every Monday between 4pm and 5pm.</p></div>
     <div class="offer-card"><span class="offer-tag">Every Wednesday</span><h3>Student special</h3><div class="offer-price">20% off</div><p>20% off food, drinks and pool every Wednesday. Valid student ID required.</p></div>
   </div>
-  <p class="note" style="margin-top:22px;max-width:760px">We're not currently taking online payments. Please visit us and speak to a member of the bar team.</p>
+  ${payNote ? `<p class="note" style="margin-top:22px;max-width:760px">We're not currently taking online payments. Please visit us and speak to a member of the bar team.</p>` : ""}
 </div></section>`;
 
 const pages = [];
@@ -249,7 +249,7 @@ pages.push({
   </div>
   <p style="margin-top:22px"><a href="pool.html">Full prices and membership details</a></p>
 </div></section>
-${offersSection(true)}
+${offersSection(true, false)}
 <section class="block"><div class="wrap split flip">
   <div class="photo"><img src="${img(P.dartsWall, 900, 700)}" alt="Players at the dartboards on the Top Spin World Darts Championship wall" loading="lazy"></div>
   <div>
