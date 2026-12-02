@@ -31,7 +31,7 @@ jobs:
               code=$(curl -s -o /dev/null -w "%{http_code}" "$u"); [ "$code" = 200 ] || { echo "$u -> $code" | tee -a summary.txt; bad=$((bad+1)); }
             done
           done
-          echo "Checked $checked photo links on 9 pages: $bad problems" | tee -a summary.txt >> "$GITHUB_STEP_SUMMARY"
+          echo "Checked $checked photo links on 9 pages: $bad problems" | tee -a summary.txt | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "$pct" -ge 80 ] || [ "$missing" -gt 0 ] || [ "$bad" -gt 0 ]; then echo "alert=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Open an issue
         if: steps.s.outputs.alert == 'yes'
