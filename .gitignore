@@ -1,3 +1,4 @@
 build/wix-images.json
 build/media-manifest.txt
 node_modules/
+site/cal/

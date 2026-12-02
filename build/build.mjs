@@ -1,5 +1,5 @@
 // Builds the static Top Spin site into ../site. Run: SITE_URL=https://... node build/build.mjs
-import { writeFileSync, readFileSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
 const OUT = new URL("../site/", import.meta.url);
 const SITE = (process.env.SITE_URL || "").replace(/\/$/, "");
@@ -441,6 +441,52 @@ const tvDate = (d, o) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", 
 // UK offset for a given local date/time (GMT in winter, BST in summer), for schema.org startDate
 const ukOffset = (d, t) => { const guess = new Date(`${d}T${t}:00Z`); const local = new Date(guess.toLocaleString("en-US", { timeZone: "Europe/London" })); const utc = new Date(guess.toLocaleString("en-US", { timeZone: "UTC" })); const h = Math.round((local - utc) / 36e5); return `${h >= 0 ? "+" : "-"}${String(Math.abs(h)).padStart(2, "0")}:00`; };
 const tvSlug = (b) => (/tnt/i.test(b) ? "tnt" : "sky");
+// ---------- Calendar files (.ics) for each TV guide fixture: site/cal/<date>-<title>.ics ----------
+const calFile = (i) => `${i.date}-${i.start.replace(":", "")}-${i.title.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 60)}.ics`;
+const CAL_MINUTES = { Football: 120, Rugby: 120, Darts: 240, Cricket: 480, Boxing: 240 };
+const icsDate = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const icsEsc = (t) => String(t).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const icsFold = (line) => { const out = []; let cur = "", bytes = 0; for (const ch of line) { const b = Buffer.byteLength(ch); if (bytes + b > (out.length ? 74 : 75)) { out.push(cur); cur = ""; bytes = 0; } cur += ch; bytes += b; } out.push(cur); return out.join("\r\n "); };
+const calEvent = (i) => {
+  const base = SITE || LIVE;
+  const startUtc = new Date(`${i.date}T${i.start}:00${ukOffset(i.date, i.start)}`);
+  const endUtc = new Date(startUtc.getTime() + (CAL_MINUTES[i.sport] || 150) * 60000);
+  const when = `${tvDate(i.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}, ${i.start} (UK time)`;
+  const startWord = /football|rugby/i.test(i.sport) ? "Kick-off" : "Starts";
+  const summary = `Top Spin Pool and Sports Bar - ${i.title}`;
+  const text = [
+    `${i.title}`,
+    `${i.competition} · ${i.sport}`,
+    ``,
+    `${startWord}: ${when}`,
+    `Channel: ${i.channel}`,
+    ``,
+    `Watch it live on the big screens at Top Spin Pool and Sports Bar. We show both Sky Sports and TNT Sports on our two large TVs: one in the bar area and one in the pool area.`,
+    ``,
+    `Make a night of it:`,
+    `- 14" pizzas made for sharing`,
+    `- 1 hour of pool and a 4-pint pitcher for £25`,
+    `- Six free dartboards`,
+    `- Book a table: ${base}/book.html`,
+    ``,
+    `Top Spin Pool and Sports Bar`,
+    `${ADDRESS}`,
+    `Directions: ${MAPS}`,
+    `Open Monday to Saturday 11:00 to midnight, Sunday 11:00 to 22:00`,
+    `Email: ${EMAIL}`,
+    ``,
+    `Broadcasters sometimes move games, so check with the bar before you travel. Full TV guide: ${base}/live-sport.html`,
+  ].join("\n");
+  const html = `<p><b>${esc(i.title)}</b><br>${esc(i.competition)} · ${esc(i.sport)}</p><p><b>${startWord}:</b> ${esc(when)}<br><b>Channel:</b> ${esc(i.channel)}</p><p>Watch it live on the big screens at Top Spin Pool and Sports Bar. We show both Sky Sports and TNT Sports on our two large TVs: one in the bar area and one in the pool area.</p><p><b>Make a night of it</b></p><ul><li>14&quot; pizzas made for sharing</li><li>1 hour of pool and a 4-pint pitcher for £25</li><li>Six free dartboards</li><li><a href="${base}/book.html">Book a table</a></li></ul><p><b>Top Spin Pool and Sports Bar</b><br>${esc(ADDRESS)}<br><a href="${MAPS}">Get directions</a><br>Open Monday to Saturday 11:00 to midnight, Sunday 11:00 to 22:00<br><a href="mailto:${EMAIL}">${EMAIL}</a></p><p>Broadcasters sometimes move games, so check with the bar before you travel. <a href="${base}/live-sport.html">Full TV guide</a></p>`;
+  const uid = createHash("sha1").update(`${i.date}|${i.start}|${i.title}`).digest("hex").slice(0, 20);
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Top Spin Pool and Sports Bar//TV guide//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT", `UID:${uid}@topspinpoolandsportsbar.co.uk`, `DTSTAMP:${icsDate(new Date())}`, `DTSTART:${icsDate(startUtc)}`, `DTEND:${icsDate(endUtc)}`,
+    `SUMMARY:${icsEsc(summary)}`, `DESCRIPTION:${icsEsc(text)}`, `X-ALT-DESC;FMTTYPE=text/html:${icsEsc(html)}`,
+    `LOCATION:${icsEsc(`Top Spin Pool and Sports Bar, ${ADDRESS}`)}`, "GEO:50.9193473;-1.3999192", `URL:${base}/live-sport.html#day-${i.date}`,
+    `CATEGORIES:${icsEsc(i.sport)}`, "STATUS:CONFIRMED", "TRANSP:TRANSPARENT",
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc(`${i.title} starts in 30 minutes at Top Spin`)}`, "TRIGGER:-PT30M", "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
+};
 const tvSection = () => `<section class="block" id="tv-guide"><div class="wrap">
   <div class="section-head"><p class="eyebrow">TV guide</p><h2>Live sport at Top Spin: the next two weeks</h2><p>Football and more on Sky Sports and TNT Sports, live on our big screens in Southampton. All times are UK time. Can't see your game? <a href="contact.html#contact-form">Ask us to put it on</a>.</p></div>
   <div class="tv-tools" data-tv-tools ${tvDays.length ? "" : "hidden"}>
@@ -456,7 +502,7 @@ const tvSection = () => `<section class="block" id="tv-guide"><div class="wrap">
     <h3 id="h-${d}">${tvDate(d, { weekday: "long", day: "numeric", month: "long" })}</h3>
     <ul>${items.map((i) => `<li class="tv-item${i.featured ? " is-featured" : ""}" data-date="${i.date}" data-time="${i.start}" data-bc="${tvSlug(i.broadcaster)}"${i.featured ? " data-featured" : ""}>
       <time class="tv-time" datetime="${i.date}T${i.start}">${i.start}</time>
-      <span class="tv-what"><strong>${esc(i.title)}</strong><small>${esc(i.competition)}${i.featured ? ` · <em>Big game</em>` : ""}</small></span>
+      <span class="tv-what"><strong>${esc(i.title)}</strong><small>${esc(i.competition)}${i.featured ? ` · <em>Big game</em>` : ""}</small><a class="tv-cal" href="cal/${calFile(i)}" download="${calFile(i)}" type="text/calendar" aria-label="Add ${esc(i.title)} on ${tvDate(i.date, { weekday: "long", day: "numeric", month: "long" })} at ${i.start} to your calendar">Add to calendar</a></span>
       <span class="tv-ch tv-ch-${tvSlug(i.broadcaster)}">${esc(i.channel)}</span>
     </li>`).join("")}</ul>
   </section>`).join("")}</div>
@@ -752,6 +798,10 @@ for (const p of pages) writeFileSync(new URL(p.file, OUT), prettyLinks(localise(
 writeFileSync(new URL("./media-manifest.txt", import.meta.url), [...media].sort().map(([name, url]) => `${name} ${url}`).join("\n") + "\n");
 console.log(`${media.size} photos served from the Fly volume (/media)`);
 
+// calendar files for the TV guide
+rmSync(new URL("cal/", OUT), { recursive: true, force: true });
+mkdirSync(new URL("cal/", OUT), { recursive: true });
+for (const i of tvItems) writeFileSync(new URL(`cal/${calFile(i)}`, OUT), calEvent(i));
 // robots, sitemap, llms.txt
 const base = SITE || LIVE;
 writeFileSync(new URL("robots.txt", OUT), `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
