@@ -479,11 +479,10 @@ pages.push({
   file: "live-sport.html", heroImg: P.hero,
   title: "Live Sport in Southampton: Sky Sports & TNT Sports TV Guide | Top Spin",
   description: "Where to watch football in Southampton: Sky Sports and TNT Sports on two big screens at Top Spin, Lodge Road. Two-week TV guide of live games, plus food, drinks and pool.",
-  eyebrow: "Sports bar", h1: "Live sport on the big screens", heroButtons: false,
-  lead: "Sky Sports and TNT Sports on two big screens at Lodge Road. Catch the match, then rack up a frame.",
+  eyebrow: "Sky Sports &amp; TNT Sports", h1: "Two big screens, every big game", heroButtons: false,
+  lead: "We show both Sky Sports and TNT Sports on our two large TVs: one in the bar area and one in the pool area, so you can watch the game with a drink or between frames.",
   ld: tvLd,
   body: `<section class="block flush-top"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Sky Sports &amp; TNT Sports</p><h2>Two big screens, every big game</h2><p>We show both Sky Sports and TNT Sports on our two large TVs: one in the bar area and one in the pool area, so you can watch the game with a drink or between frames.</p></div>
   <div class="grid">
     <div class="card"><span class="icon">${ICON.tv}</span><h3>Bar area screen</h3><p>Settle in at the bar with food and a drink and watch the match on the big screen.</p></div>
     <div class="card"><span class="icon">${ICON.tv}</span><h3>Pool area screen</h3><p>Keep one eye on the score while you play. The second big screen faces the pool tables.</p></div>
