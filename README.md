@@ -56,6 +56,8 @@ Home (logo link, not in the menu), Pool & Prices, Cue Care, Darts, Leagues & Tou
 
 - The new site does not use Wix at all (hosting, forms, booking).
 - Food & Drink lives at /menus (same address as the old site); /food-drink.html redirects there. Cue Care is in the top menu.
+- Top menu has no Home item (the logo links home). Full menu from 1000px wide (compact between 1000 and 1240px, "Leagues & Tournaments" shown as "Leagues"); menu button below 1000px.
+- Responsive check (3 Nov 2026): all pages at phone 390px, tablet 768px, tablet landscape 1024px, laptop 1366px and desktop 1920px - no sideways scrolling; fixed logo/menu overlap on wide screens, 44px mobile bottom-bar buttons, home heading fitting 320px phones, small labels raised to 12-13px. Re-check after big layout changes.
 - Six free dartboards (not two). Darts page shows the World Darts Championship wall plus a "Six boards, four spots" section: second double board, two single boards.
 - No shuffleboard anywhere.
 - Opening hours: Mon–Sat 11:00–midnight, Sunday 11:00–22:00, on separate lines.
