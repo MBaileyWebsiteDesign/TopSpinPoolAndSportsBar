@@ -1,5 +1,6 @@
 # Weekly check of the Fly photo volume. Opens a GitHub issue (which emails the
-# repo owner) if the disk is 80% full or more, or any photo is missing.
+# repo owner) if the disk is 80% full or more, any photo is missing, a page
+# still links to Wix, or a photo link doesn't load.
 # Increase the disk with: fly volumes extend <volume id> -s <GB> -a topspin-website
 name: Photo disk check (Fly.io)
 on:
@@ -20,7 +21,18 @@ jobs:
           cat status.json
           pct=$(jq .disk_used_percent status.json); missing=$(jq .files_missing status.json)
           jq -r '"Photos: \(.files_present)/\(.files_expected), photos use \(.media_kb/1024|floor) MB, disk \(.disk_used_percent)% used of \(.disk_kb/1024|floor) MB (checked \(.checked))"' status.json | tee summary.txt >> "$GITHUB_STEP_SUMMARY"
-          if [ "$pct" -ge 80 ] || [ "$missing" -gt 0 ]; then echo "alert=yes" >> "$GITHUB_OUTPUT"; fi
+          # Every page must load its photos from this site, never from Wix, and they must all load.
+          bad=0; checked=0
+          for page in "" pool.html darts.html menus.html gallery.html gallery-highlights.html gallery-ladies-tournament.html gallery-darts-tournament.html about.html; do
+            html=$(curl -fsS "$base/$page")
+            if echo "$html" | grep -q "static.wixstatic.com"; then echo "Wix link on /$page" | tee -a summary.txt; bad=$((bad+1)); fi
+            for u in $(echo "$html" | grep -o "$base/media/[a-f0-9]*\.[a-z]*" | sort -u); do
+              checked=$((checked+1))
+              code=$(curl -s -o /dev/null -w "%{http_code}" "$u"); [ "$code" = 200 ] || { echo "$u -> $code" | tee -a summary.txt; bad=$((bad+1)); }
+            done
+          done
+          echo "Checked $checked photo links on 9 pages: $bad problems" | tee -a summary.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ "$pct" -ge 80 ] || [ "$missing" -gt 0 ] || [ "$bad" -gt 0 ]; then echo "alert=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Open an issue
         if: steps.s.outputs.alert == 'yes'
         env:
