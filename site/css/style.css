@@ -324,15 +324,40 @@ a.card:hover { border-color: var(--blue); transform: translateY(-2px); color: in
 @media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr; } }
 /* TV listings */
-.tv { display: grid; gap: 22px; }
+/* TV guide (live-sport.html) */
+.tv-tools { position: sticky; top: 70px; z-index: 5; background: rgba(10,12,15,.94); backdrop-filter: blur(10px); margin: 0 -4px 22px; padding: 10px 4px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+.tv-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.tv-btn { font: 600 .92rem/1 var(--body); color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; min-height: 40px; cursor: pointer; }
+.tv-btn[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.tv-dates { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; scrollbar-width: thin; }
+.tv-dates a { flex: 0 0 auto; scroll-snap-align: start; min-width: 58px; text-align: center; text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 8px; line-height: 1.15; }
+.tv-dates a strong { display: block; font: 700 1.35rem/1.1 var(--display); }
+.tv-dates a small { display: block; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.tv-dates a:hover, .tv-dates a.is-today { border-color: var(--blue); }
+.tv { display: grid; gap: 28px; }
+.tv-day { scroll-margin-top: 190px; }
 .tv-day h3 { font-size: 1.35rem; margin: 0 0 10px; color: var(--chalk); }
 .tv-day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.tv-item { display: grid; grid-template-columns: 92px 1fr auto; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: var(--radius-sm); padding: 14px 18px; }
-.tv-time strong { display: block; font: 700 1.7rem/1 var(--display); color: #fff; }
-.tv-time small, .tv-what small { display: block; color: var(--muted); font-size: .85rem; margin-top: 4px; }
-.tv-what strong { font-size: 1.08rem; }
-.tv-sport { font: 700 .75rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--chalk); background: #3f80f41f; padding: 7px 10px; border-radius: 999px; white-space: nowrap; }
-@media (max-width: 560px) { .tv-item { grid-template-columns: 70px 1fr; } .tv-sport { grid-column: 2; justify-self: start; } .tv-time strong { font-size: 1.4rem; } }
+.tv-item { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: var(--radius-sm); padding: 14px 18px; }
+.tv-item[data-bc="tnt"] { border-left-color: #c9c9d1; }
+.tv-item.is-featured { border-left-color: var(--gold); background: linear-gradient(90deg, #f3c64f14, var(--surface) 40%); }
+.tv-item[hidden], .tv-day[hidden], .tv-dates a[hidden] { display: none; }
+.tv-time { font: 700 1.7rem/1 var(--display); color: #fff; }
+.tv-what strong { display: block; font-size: 1.08rem; }
+.tv-what small { display: block; color: var(--muted); font-size: .85rem; margin-top: 4px; }
+.tv-what em { font-style: normal; color: var(--gold); font-weight: 600; }
+.tv-ch { font: 700 .74rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; white-space: nowrap; text-align: center; }
+.tv-ch-sky { color: var(--chalk); background: #3f80f42a; }
+.tv-ch-tnt { color: #fff; background: #ffffff1f; }
+@media (min-width: 1000px) {
+  .tv-day { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: start; }
+  .tv-day h3 { position: sticky; top: 190px; margin: 0; padding-top: 12px; }
+}
+@media (max-width: 560px) {
+  .tv-item { grid-template-columns: 62px 1fr; gap: 6px 12px; padding: 12px 14px; }
+  .tv-time { font-size: 1.35rem; grid-row: span 2; align-self: start; }
+  .tv-ch { grid-column: 2; justify-self: start; white-space: normal; text-align: left; }
+}
 /* Special offers */
 .offers { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); max-width: 900px; }
 .offer-card { position: relative; display: grid; gap: 8px; padding: 26px 26px 28px; border-radius: var(--radius); border: 1px solid #f3c64f55; border-top: 4px solid var(--gold); background: radial-gradient(500px 200px at 100% 0%, #f3c64f22, transparent 70%), var(--surface); }

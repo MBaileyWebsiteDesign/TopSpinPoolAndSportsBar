@@ -1,13 +1,67 @@
 {
-  "_note": "Sky Sports Main Event listings, taken from skysports.com/watch (sport-on-sky and the per-sport pages). 'onAir' = channel start time; 'start' = kick-off/start time where Sky shows one. Times are UK time. Past items hide automatically on the page.",
-  "updated": "2026-10-17",
-  "source": "https://www.skysports.com/watch/sky-sports-main-event",
+  "_note": "Live sport on Sky Sports and TNT Sports for the next two weeks, refreshed weekly by a scheduled task. Times are UK kick-off/start times. 'channel' is the main UK channel. Only include fixtures confirmed by a listing source (Sky Sports schedule, live-footballontv.com, premierleague.com, club or competition sites). Past items hide automatically on the page. 'featured' = big games worth highlighting.",
+  "updated": "2026-12-02",
+  "from": "2026-12-02",
+  "to": "2026-12-16",
+  "sources": [
+    { "name": "Sky Sports TV schedule", "url": "https://www.skysports.com/watch/sport-on-sky" },
+    { "name": "Live Football on TV", "url": "https://www.live-footballontv.com/" }
+  ],
   "items": [
-    { "date": "2026-10-17", "onAir": "15:00", "title": "Soccer Saturday", "competition": "Live scores and reaction", "sport": "Football" },
-    { "date": "2026-10-17", "onAir": "17:00", "start": "17:30", "title": "Newcastle United v Aston Villa", "competition": "Premier League", "sport": "Football" },
-    { "date": "2026-10-18", "onAir": "13:00", "start": "14:00", "title": "Leeds United v Manchester United", "competition": "Premier League", "sport": "Football" },
-    { "date": "2026-10-20", "onAir": "08:30", "title": "Pakistan v England", "competition": "Men's ODI tri-series", "sport": "Cricket" },
-    { "date": "2026-10-22", "onAir": "08:30", "title": "Sri Lanka v England", "competition": "Men's ODI tri-series", "sport": "Cricket" },
-    { "date": "2026-10-25", "onAir": "07:30", "title": "Pakistan v England", "competition": "Men's ODI tri-series", "sport": "Cricket" }
+    { "date": "2026-12-02", "start": "19:30", "title": "Liverpool v Sunderland", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+    { "date": "2026-12-02", "start": "20:15", "title": "Newcastle United v Manchester United", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Premier League", "featured": true },
+    { "date": "2026-12-02", "start": "20:15", "title": "Brentford v Arsenal", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Football" },
+
+    { "date": "2026-12-03", "start": "20:00", "title": "Tottenham Hotspur v Fulham", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+
+    { "date": "2026-12-04", "start": "19:30", "title": "Wimborne Town v Bradford City", "competition": "FA Cup second round", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 1" },
+    { "date": "2026-12-04", "start": "20:00", "title": "Sheffield United v West Ham United", "competition": "Championship", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+
+    { "date": "2026-12-05", "start": "12:30", "title": "Chelsea v Liverpool", "competition": "Premier League", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 1", "featured": true },
+    { "date": "2026-12-05", "start": "12:30", "title": "Bolton Wanderers v Blackburn Rovers", "competition": "Championship", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+    { "date": "2026-12-05", "start": "17:30", "title": "Nottingham Forest v Brighton & Hove Albion", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+    { "date": "2026-12-05", "start": "20:00", "title": "Brentford v Manchester City", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+    { "date": "2026-12-05", "start": "20:00", "title": "Barrow v Kidderminster Harriers", "competition": "FA Cup second round", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 1" },
+
+    { "date": "2026-12-06", "start": "12:00", "title": "Burnley v Preston North End", "competition": "Championship", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+    { "date": "2026-12-06", "start": "14:00", "title": "Newcastle United v Sunderland", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event", "featured": true },
+    { "date": "2026-12-06", "start": "14:00", "title": "Everton v Fulham", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Premier League" },
+    { "date": "2026-12-06", "start": "14:30", "title": "AFC Fylde v Luton Town", "competition": "FA Cup second round", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 1" },
+    { "date": "2026-12-06", "start": "16:30", "title": "Tottenham Hotspur v Arsenal", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event", "featured": true },
+    { "date": "2026-12-06", "start": "17:30", "title": "Plymouth Parkway v Barnet", "competition": "FA Cup second round", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 1" },
+
+    { "date": "2026-12-07", "start": "19:30", "title": "Guiseley v Notts County", "competition": "FA Cup second round", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 1" },
+    { "date": "2026-12-07", "start": "20:00", "title": "Hibernian v Rangers", "competition": "Scottish Premiership", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+
+    { "date": "2026-12-08", "start": "20:00", "title": "Aston Villa v Paris Saint-Germain", "competition": "Champions League", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 1", "featured": true },
+    { "date": "2026-12-08", "start": "20:00", "title": "Manchester United v RB Leipzig", "competition": "Champions League", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 2" },
+    { "date": "2026-12-08", "start": "20:00", "title": "West Ham United v Middlesbrough", "competition": "Championship", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+
+    { "date": "2026-12-09", "start": "20:00", "title": "Southampton v Burnley", "competition": "Championship", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event", "featured": true },
+    { "date": "2026-12-09", "start": "20:00", "title": "Arsenal v Real Madrid", "competition": "Champions League", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 1", "featured": true },
+    { "date": "2026-12-09", "start": "20:00", "title": "Liverpool v FC Porto", "competition": "Champions League", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 2" },
+
+    { "date": "2026-12-10", "start": "17:45", "title": "Jagiellonia Białystok v Crystal Palace", "competition": "Europa League", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 1" },
+    { "date": "2026-12-10", "start": "20:00", "title": "AFC Bournemouth v Viktoria Plzeň", "competition": "Europa League", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 1" },
+    { "date": "2026-12-10", "start": "20:00", "title": "AC Milan v Sunderland", "competition": "Europa League", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 2" },
+    { "date": "2026-12-10", "start": "20:00", "title": "Brighton & Hove Albion v Monaco", "competition": "Conference League", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 3" },
+    { "date": "2026-12-10", "start": "20:00", "title": "Leicester City v Sheffield Wednesday", "competition": "League One", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+
+    { "date": "2026-12-11", "start": "20:00", "title": "Bolton Wanderers v Wrexham", "competition": "Championship", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Football" },
+
+    { "date": "2026-12-12", "start": "12:30", "title": "Stoke City v West Bromwich Albion", "competition": "Championship", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+    { "date": "2026-12-12", "start": "17:30", "title": "Manchester City v Chelsea", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event", "featured": true },
+
+    { "date": "2026-12-13", "start": "14:00", "title": "Arsenal v AFC Bournemouth", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports (channel TBC)" },
+    { "date": "2026-12-13", "start": "14:00", "title": "Brighton & Hove Albion v Everton", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports (channel TBC)" },
+    { "date": "2026-12-13", "start": "14:00", "title": "Sunderland v Nottingham Forest", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports (channel TBC)" },
+    { "date": "2026-12-13", "start": "16:30", "title": "Coventry City v Aston Villa", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+    { "date": "2026-12-13", "start": "19:00", "title": "Crystal Palace v Manchester United", "competition": "Premier League", "sport": "Football", "broadcaster": "TNT Sports", "channel": "TNT Sports 1", "featured": true },
+
+    { "date": "2026-12-14", "start": "20:00", "title": "Hull City v Tottenham Hotspur", "competition": "Premier League", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+
+    { "date": "2026-12-15", "start": "20:00", "title": "Manchester City v Bradford City", "competition": "Carabao Cup quarter-final", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" },
+
+    { "date": "2026-12-16", "start": "20:00", "title": "Liverpool v AFC Bournemouth", "competition": "Carabao Cup quarter-final", "sport": "Football", "broadcaster": "Sky Sports", "channel": "Sky Sports Main Event" }
   ]
 }

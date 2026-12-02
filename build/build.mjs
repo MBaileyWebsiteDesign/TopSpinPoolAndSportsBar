@@ -431,37 +431,70 @@ pages.push({
 });
 
 // ---------- LIVE SPORT ----------
-// ---------- TV LISTINGS (Sky Sports Main Event) ----------
+// ---------- TV GUIDE (Sky Sports + TNT Sports, next two weeks; build/tv.json is refreshed weekly) ----------
 const TV = JSON.parse(readFileSync(new URL("./tv.json", import.meta.url), "utf8"));
 const TV_TODAY = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
-const tvDays = (() => { const by = new Map(); for (const it of TV.items.filter((i) => i.date >= TV_TODAY).sort((a, b) => (a.date + (a.start || a.onAir)).localeCompare(b.date + (b.start || b.onAir)))) { if (!by.has(it.date)) by.set(it.date, []); by.get(it.date).push(it); } return [...by.entries()]; })();
-const tvDayLabel = (d) => { const t = new Date(TV_TODAY + "T12:00:00Z"); const n = new Date(d + "T12:00:00Z"); const diff = Math.round((n - t) / 864e5); const base = n.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); return base; };
-const tvSection = () => `<section class="block" id="on-tv"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Sky Sports Main Event</p><h2>Coming up on the big screen</h2><p>What's on Sky Sports Main Event over the next few days. Times are UK time.</p></div>
-  <div class="tv" data-tv>${tvDays.map(([d, items]) => `<div class="tv-day" data-day="${d}">
-    <h3>${tvDayLabel(d)}</h3>
-    <ul>${items.map((i) => `<li class="tv-item" data-date="${i.date}" data-time="${i.start || i.onAir}">
-      <span class="tv-time"><strong>${i.start || i.onAir}</strong>${i.start ? `<small>On air ${i.onAir}</small>` : ""}</span>
-      <span class="tv-what"><strong>${i.title}</strong><small>${i.competition}</small></span>
-      <span class="tv-sport">${i.sport}</span>
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const tvItems = TV.items.filter((i) => i.date >= TV_TODAY).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+const tvDays = (() => { const by = new Map(); for (const it of tvItems) { if (!by.has(it.date)) by.set(it.date, []); by.get(it.date).push(it); } return [...by.entries()]; })();
+const tvDate = (d, o) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { ...o, timeZone: "UTC" });
+// UK offset for a given local date/time (GMT in winter, BST in summer), for schema.org startDate
+const ukOffset = (d, t) => { const guess = new Date(`${d}T${t}:00Z`); const local = new Date(guess.toLocaleString("en-US", { timeZone: "Europe/London" })); const utc = new Date(guess.toLocaleString("en-US", { timeZone: "UTC" })); const h = Math.round((local - utc) / 36e5); return `${h >= 0 ? "+" : "-"}${String(Math.abs(h)).padStart(2, "0")}:00`; };
+const tvSlug = (b) => (/tnt/i.test(b) ? "tnt" : "sky");
+const tvSection = () => `<section class="block" id="tv-guide"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">TV guide</p><h2>Live sport at Top Spin: the next two weeks</h2><p>Football and more on Sky Sports and TNT Sports, live on our big screens in Southampton. All times are UK time. Can't see your game? <a href="contact.html#contact-form">Ask us to put it on</a>.</p></div>
+  <div class="tv-tools" data-tv-tools ${tvDays.length ? "" : "hidden"}>
+    <div class="tv-filter" role="group" aria-label="Filter the TV guide">
+      <button type="button" class="tv-btn" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" class="tv-btn" aria-pressed="false" data-filter="sky">Sky Sports</button>
+      <button type="button" class="tv-btn" aria-pressed="false" data-filter="tnt">TNT Sports</button>
+      <button type="button" class="tv-btn" aria-pressed="false" data-filter="featured">Big games</button>
+    </div>
+    <nav class="tv-dates" aria-label="Jump to a day">${tvDays.map(([d]) => `<a href="#day-${d}" data-day-link="${d}"><small>${tvDate(d, { weekday: "short" })}</small><strong>${tvDate(d, { day: "numeric" })}</strong><small>${tvDate(d, { month: "short" })}</small></a>`).join("")}</nav>
+  </div>
+  <div class="tv" data-tv>${tvDays.map(([d, items]) => `<section class="tv-day" id="day-${d}" data-day="${d}" aria-labelledby="h-${d}">
+    <h3 id="h-${d}">${tvDate(d, { weekday: "long", day: "numeric", month: "long" })}</h3>
+    <ul>${items.map((i) => `<li class="tv-item${i.featured ? " is-featured" : ""}" data-date="${i.date}" data-time="${i.start}" data-bc="${tvSlug(i.broadcaster)}"${i.featured ? " data-featured" : ""}>
+      <time class="tv-time" datetime="${i.date}T${i.start}">${i.start}</time>
+      <span class="tv-what"><strong>${esc(i.title)}</strong><small>${esc(i.competition)}${i.featured ? ` · <em>Big game</em>` : ""}</small></span>
+      <span class="tv-ch tv-ch-${tvSlug(i.broadcaster)}">${esc(i.channel)}</span>
     </li>`).join("")}</ul>
-  </div>`).join("")}</div>
-  <p class="muted" data-tv-empty ${tvDays.length ? "hidden" : ""}>No Main Event listings for the next few days yet. Check the <a href="${TV.source}" rel="noopener">Sky Sports schedule</a>.</p>
-  <p class="muted small" style="margin-top:18px">Listings from <a href="${TV.source}" rel="noopener">Sky Sports</a>, last updated ${new Date(TV.updated + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}. Schedules can change, so check with the bar before you travel for a specific game.</p>
+  </section>`).join("")}</div>
+  <p class="muted" data-tv-empty ${tvDays.length ? "hidden" : ""}>The TV guide for the next fortnight is being updated. In the meantime, <a href="contact.html#contact-form">ask us</a> whether your game is on.</p>
+  <p class="muted small" style="margin-top:18px">Listings checked against ${TV.sources.map((s) => `<a href="${s.url}" rel="noopener">${s.name}</a>`).join(" and ")}, last updated ${tvDate(TV.updated, { day: "numeric", month: "long", year: "numeric" })}. Broadcasters sometimes move games, so check with the bar before you travel for a specific fixture.</p>
 </div></section>`;
+const TV_PLACE = { "@type": "Place", name: "Top Spin Pool and Sports Bar", address: { "@type": "PostalAddress", streetAddress: "1st Floor, 88-90 Lodge Road", addressLocality: "Southampton", postalCode: "SO14 6RF", addressCountry: "GB" } };
+const tvLd = tvItems.length ? [{ "@context": "https://schema.org", "@type": "ItemList", name: "Live sport on TV at Top Spin Pool and Sports Bar, Southampton", itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: tvItems.length,
+  itemListElement: tvItems.map((i, n) => ({ "@type": "ListItem", position: n + 1, item: {
+    "@type": "Event", name: `${i.title} live at Top Spin, Southampton`,
+    description: `${i.title} (${i.competition}) shown live on ${i.channel} on the big screens at Top Spin Pool and Sports Bar, Lodge Road, Southampton.`,
+    startDate: `${i.date}T${i.start}:00${ukOffset(i.date, i.start)}`,
+    eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: TV_PLACE, organizer: { "@type": "Organization", name: "Top Spin Pool and Sports Bar", url: SITE || LIVE },
+    superEvent: { "@type": "SportsEvent", name: i.title, sport: i.sport, startDate: `${i.date}T${i.start}:00${ukOffset(i.date, i.start)}` },
+    url: `${SITE || LIVE}/live-sport.html#day-${i.date}`,
+  } })) }] : [];
 
 pages.push({
   file: "live-sport.html", heroImg: P.hero,
-  title: "Live Sport in Southampton | Sky Sports & TNT Sports at Top Spin",
-  description: "Watch live sport on the big screens at Top Spin, Southampton: Sky Sports, TNT Sports, football, rugby, cricket, racing and terrestrial TV, with food, drinks and pool.",
+  title: "Live Sport in Southampton: Sky Sports & TNT Sports TV Guide | Top Spin",
+  description: "Where to watch football in Southampton: Sky Sports and TNT Sports on two big screens at Top Spin, Lodge Road. Two-week TV guide of live games, plus food, drinks and pool.",
   eyebrow: "Sports bar", h1: "Live sport on the big screens", heroButtons: false,
-  lead: "Catch the match, then rack up a frame. Sky Sports and TNT Sports on the big screens at Lodge Road.",
-
-  body: `${tvSection()}
+  lead: "Sky Sports and TNT Sports on two big screens at Lodge Road. Catch the match, then rack up a frame.",
+  ld: tvLd,
+  body: `<section class="block"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Sky Sports &amp; TNT Sports</p><h2>Two big screens, every big game</h2><p>We show both Sky Sports and TNT Sports on our two large TVs: one in the bar area and one in the pool area, so you can watch the game with a drink or between frames.</p></div>
+  <div class="grid">
+    <div class="card"><span class="icon">${ICON.tv}</span><h3>Bar area screen</h3><p>Settle in at the bar with food and a drink and watch the match on the big screen.</p></div>
+    <div class="card"><span class="icon">${ICON.tv}</span><h3>Pool area screen</h3><p>Keep one eye on the score while you play. The second big screen faces the pool tables.</p></div>
+    <div class="card"><span class="icon">${ICON.group}</span><h3>Want a particular game?</h3><p>If you want a particular game, sport or fixture, just let us know. <a href="contact.html#contact-form">Send us a message</a> or ask at the bar.</p></div>
+  </div>
+</div></section>
+${tvSection()}
 <section class="block alt"><div class="wrap">
   <div class="section-head"><p class="eyebrow">On the screens</p><h2>What we show</h2></div>
-  <ul class="chips"><li>Sky Sports</li><li>TNT Sports</li><li>Football</li><li>Rugby</li><li>Cricket</li><li>Racing Channel</li><li>Terrestrial TV</li></ul>
-  <p class="muted" style="margin-top:22px">Want to know if a specific fixture is on? Check our <a href="${SOCIAL.facebook}" rel="noopener">Facebook</a> and <a href="${SOCIAL.instagram}" rel="noopener">Instagram</a>, or <a href="contact.html">drop us a message</a>.</p>
+  <ul class="chips"><li>Sky Sports</li><li>TNT Sports</li><li>Premier League</li><li>Champions League</li><li>Darts</li><li>Rugby</li><li>Cricket</li><li>Racing Channel</li><li>Terrestrial TV</li></ul>
+  <p class="muted" style="margin-top:22px">Want a particular game, sport or fixture? Just let us know: <a href="contact.html#contact-form">drop us a message</a>, or ask on <a href="${SOCIAL.facebook}" rel="noopener">Facebook</a> or <a href="${SOCIAL.instagram}" rel="noopener">Instagram</a>.</p>
 </div></section>
 <section class="block"><div class="wrap split">
   <div class="photo"><img src="${img(P.venue, 900, 700)}" alt="Scoreboard and pints on the rail at Top Spin" loading="lazy"></div>
@@ -553,7 +586,7 @@ const FAQ = [
   ["Is darts free?", "Yes. Our six dartboards are free to use and open to everyone. Bring your own darts or borrow a house set from behind the bar."],
   ["How do I join a pool league?", `The Top Spin Singles League has five divisions, from the Premier League to Division 5, and runs on <a href="${LEAGUE_APP}" rel="noopener">Cue Sense</a>. For our darts teams, ask at the bar or <a href="contact.html">send us a message</a>.`],
   ["Where are tournaments announced?", `All our tournaments are currently run through our <a href="${FB_GROUP}" rel="noopener">Facebook group</a>.`],
-  ["Do you show live sport?", "Yes — Sky Sports, TNT Sports, football, rugby, cricket, the Racing Channel and terrestrial TV on the big screens."],
+  ["Do you show live sport?", `Yes. We show both Sky Sports and TNT Sports on two large TVs, one in the bar area and one in the pool area. If you want a particular game, sport or fixture, just let us know. See the <a href="live-sport.html#tv-guide">TV guide for the next two weeks</a>.`],
   ["Do you serve food?", "Yes. 14\" pizzas (£12, ideal for 2), burgers, jumbo hot dogs, chicken and chips, chips, and a sausage bap with a tea or coffee. Food may finish an hour early on league nights or special occasions."],
   ["Can I book for a group or team night?", `Yes. We can block-book tables and help with custom formats and prizes. <a href="groups.html">Send a group enquiry</a>.`],
   ["Do you re-tip cues?", `Yes. A full re-tip is £25, or £15 if you supply the tip. We also do tip shaping and ball cleaning (£2 a session). <a href="cue-care.html">Request a slot</a>.`],
@@ -729,7 +762,7 @@ if (missing.size) console.log(`${missing.size} images still load from Wix - run 
 // robots, sitemap, llms.txt
 const base = SITE || LIVE;
 writeFileSync(new URL("robots.txt", OUT), `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
-writeFileSync(new URL("sitemap.xml", OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.file !== "404.html").map((p) => `<url><loc>${base}/${pathOf(p.file)}</loc><lastmod>2026-10-13</lastmod></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync(new URL("sitemap.xml", OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.file !== "404.html").map((p) => `<url><loc>${base}/${pathOf(p.file)}</loc><lastmod>${p.file === "live-sport.html" ? TV.updated : "2026-10-13"}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(new URL("llms.txt", OUT), `# Top Spin Pool and Sports Bar
 
 > Pool hall and sports bar on the first floor at 88-90 Lodge Road, Southampton SO14 6RF, UK. English pool tables, Chinese pool tables, six free dartboards, live sport on big screens (Sky Sports, TNT Sports), food and drink, pool leagues and tournaments.
@@ -751,6 +784,10 @@ writeFileSync(new URL("llms.txt", OUT), `# Top Spin Pool and Sports Bar
 
 ## Pages
 ${pages.filter((p) => p.file !== "404.html").map((p) => `- [${p.title.split(" | ")[0]}](${base}/${pathOf(p.file)}): ${p.description}`).join("\n")}
+
+## Live sport on TV at Top Spin (Sky Sports and TNT Sports, next two weeks)
+Two large TVs, one in the bar area and one in the pool area. Customers can ask for a particular game, sport or fixture. Full guide: ${base}/live-sport.html#tv-guide (updated ${TV.updated})
+${tvItems.map((i) => `- ${tvDate(i.date, { weekday: "short", day: "numeric", month: "short", year: "numeric" })} ${i.start}: ${i.title} (${i.competition}), ${i.channel}`).join("\n")}
 
 ## Social
 ${Object.entries(SOCIAL).map(([k, u]) => `- ${k}: ${u}`).join("\n")}

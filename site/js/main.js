@@ -56,20 +56,41 @@ if (evWrap) {
   evWrap.querySelectorAll("[data-date]").forEach((c) => { if (c.dataset.date < today) c.remove(); else left++; });
   if (!left) document.querySelector("[data-no-events]")?.removeAttribute("hidden");
 }
-// TV listings: hide games that finished (start + 3h) and empty days
+// TV guide: hide finished games (start + 2.5h) and empty days, label today/tomorrow, filters
 const tvWrap = document.querySelector("[data-tv]");
 if (tvWrap) {
   const nowUK = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/London" }));
   const today = nowUK.toLocaleDateString("en-CA");
+  const tmr = new Date(nowUK); tmr.setDate(tmr.getDate() + 1); const tomorrow = tmr.toLocaleDateString("en-CA");
   tvWrap.querySelectorAll(".tv-item").forEach((li) => {
     const [h, m] = li.dataset.time.split(":").map(Number);
-    const t = new Date(nowUK); t.setHours(h + 3, m, 0, 0);
-    if (li.dataset.date < today || (li.dataset.date === today && t < nowUK)) li.remove();
+    const end = new Date(nowUK); end.setHours(h, m + 150, 0, 0);
+    if (li.dataset.date < today || (li.dataset.date === today && end < nowUK)) li.remove();
   });
-  const tmr = new Date(nowUK); tmr.setDate(tmr.getDate() + 1); const tomorrow = tmr.toLocaleDateString("en-CA");
+  const dayLinks = document.querySelectorAll("[data-day-link]");
+  const tidy = () => {
+    let any = false;
+    tvWrap.querySelectorAll(".tv-day").forEach((d) => {
+      const shown = [...d.querySelectorAll(".tv-item")].some((li) => !li.hidden);
+      d.hidden = !shown; any = any || shown;
+      dayLinks.forEach((a) => { if (a.dataset.dayLink === d.dataset.day) a.hidden = !shown; });
+    });
+    document.querySelector("[data-tv-empty]")?.toggleAttribute("hidden", any);
+  };
   tvWrap.querySelectorAll(".tv-day").forEach((d) => {
-    if (!d.querySelector(".tv-item")) return d.remove();
-    const h = d.querySelector("h3"); if (d.dataset.day === today) h.textContent = "Today · " + h.textContent; else if (d.dataset.day === tomorrow) h.textContent = "Tomorrow · " + h.textContent;
+    if (!d.querySelector(".tv-item")) { dayLinks.forEach((a) => { if (a.dataset.dayLink === d.dataset.day) a.remove(); }); return d.remove(); }
+    const h = d.querySelector("h3");
+    if (d.dataset.day === today) h.textContent = "Today · " + h.textContent;
+    else if (d.dataset.day === tomorrow) h.textContent = "Tomorrow · " + h.textContent;
   });
-  if (!tvWrap.querySelector(".tv-day")) document.querySelector("[data-tv-empty]")?.removeAttribute("hidden");
+  dayLinks.forEach((a) => { if (a.dataset.dayLink === today) a.classList.add("is-today"); });
+  const btns = document.querySelectorAll("[data-filter]");
+  btns.forEach((b) => b.addEventListener("click", () => {
+    btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const f = b.dataset.filter;
+    tvWrap.querySelectorAll(".tv-item").forEach((li) => { li.hidden = !(f === "all" || (f === "featured" ? li.hasAttribute("data-featured") : li.dataset.bc === f)); });
+    tidy();
+  }));
+  tidy();
+  if (!tvWrap.querySelector(".tv-day")) document.querySelector("[data-tv-tools]")?.setAttribute("hidden", "");
 }
