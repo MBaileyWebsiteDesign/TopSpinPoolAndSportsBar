@@ -7,6 +7,14 @@ primary_region = "lhr"
 [build]
   dockerfile = "Dockerfile"
 
+# Photos (about 721 files from the old Wix media library) live on this volume,
+# served at /media. Create once: fly volumes create topspin_media -r lhr -s 1 -a topspin-website
+# (done by .github/workflows/media-volume-setup.yml). A volume belongs to one
+# machine, so the app runs a single machine.
+[mounts]
+  source = "topspin_media"
+  destination = "/data"
+
 [http_service]
   internal_port = 8080
   force_https = true

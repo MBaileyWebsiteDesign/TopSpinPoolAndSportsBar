@@ -1,5 +1,5 @@
 // Builds the static Top Spin site into ../site. Run: SITE_URL=https://... node build/build.mjs
-import { writeFileSync, readFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 const OUT = new URL("../site/", import.meta.url);
 const SITE = (process.env.SITE_URL || "").replace(/\/$/, "");
@@ -733,31 +733,25 @@ pages.push({
   body: `<section class="block"><div class="wrap"><a class="btn btn-primary" href="index.html">Back to home</a></div></section>`,
 });
 
-// Images: the site no longer loads anything from Wix. Every static.wixstatic.com URL a page
-// uses is served from media/ (committed copies, downloaded once by build/localise-images.mjs).
-// Any not downloaded yet are listed in build/wix-images.json and left pointing at Wix until
-// that script has run - the deploy workflow runs it and fails if any are still missing.
-const MEDIA_SRC = new URL("../media/", import.meta.url);
-const MEDIA_OUT = new URL("media/", OUT);
-mkdirSync(MEDIA_OUT, { recursive: true });
-const missing = new Map();
+// Images: the site loads nothing from Wix. Every photo that came from the old Wix media
+// library is stored on the Fly volume (mounted at /data, served at /media by nginx). The
+// build rewrites each static.wixstatic.com URL to /media/<name> and lists name + source URL
+// in build/media-manifest.txt; deploy/media-sync.sh copies any file the volume doesn't have
+// yet when the machine starts. Once every file is on the volume, Wix is no longer needed.
 const mediaName = (u) => {
   const last = u.split("/").pop().split("?")[0];
   const ext = (/\.(png|jpe?g|webp|gif|svg)$/i.exec(last) || [".jpg"])[0].toLowerCase();
   return createHash("sha1").update(u).digest("hex").slice(0, 20) + ext;
 };
+const media = new Map();
 const localise = (html) => html.replace(/https:\/\/static\.wixstatic\.com\/media\/[^"'\s)<>\\]+/g, (u) => {
   const name = mediaName(u);
-  if (existsSync(new URL(name, MEDIA_SRC))) {
-    copyFileSync(new URL(name, MEDIA_SRC), new URL(name, MEDIA_OUT));
-    return `${SITE || LIVE}/media/${name}`;
-  }
-  missing.set(name, u);
-  return u;
+  media.set(name, u);
+  return `${SITE || LIVE}/media/${name}`;
 });
 for (const p of pages) writeFileSync(new URL(p.file, OUT), prettyLinks(localise(page(p))));
-writeFileSync(new URL("./wix-images.json", import.meta.url), JSON.stringify([...missing].map(([name, url]) => ({ name, url })), null, 1) + "\n");
-if (missing.size) console.log(`${missing.size} images still load from Wix - run node build/localise-images.mjs`);
+writeFileSync(new URL("./media-manifest.txt", import.meta.url), [...media].sort().map(([name, url]) => `${name} ${url}`).join("\n") + "\n");
+console.log(`${media.size} photos served from the Fly volume (/media)`);
 
 // robots, sitemap, llms.txt
 const base = SITE || LIVE;

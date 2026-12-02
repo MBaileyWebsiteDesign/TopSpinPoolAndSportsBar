@@ -1,0 +1,35 @@
+# Weekly check of the Fly photo volume. Opens a GitHub issue (which emails the
+# repo owner) if the disk is 80% full or more, or any photo is missing.
+# Increase the disk with: fly volumes extend <volume id> -s <GB> -a topspin-website
+name: Photo disk check (Fly.io)
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch: {}
+permissions:
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read /media-status.json
+        id: s
+        run: |
+          base="${{ vars.TOPSPIN_SITE_URL }}"; base="${base:-https://topspin-website.fly.dev}"
+          curl -fsS "$base/media-status.json" -o status.json
+          cat status.json
+          pct=$(jq .disk_used_percent status.json); missing=$(jq .files_missing status.json)
+          jq -r '"Photos: \(.files_present)/\(.files_expected), photos use \(.media_kb/1024|floor) MB, disk \(.disk_used_percent)% used of \(.disk_kb/1024|floor) MB (checked \(.checked))"' status.json | tee summary.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ "$pct" -ge 80 ] || [ "$missing" -gt 0 ]; then echo "alert=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Open an issue
+        if: steps.s.outputs.alert == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Top Spin photo disk needs attention"
+          if [ -z "$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number -q '.[].number')" ]; then
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "$(cat summary.txt)
+
+          If the disk is 80% full or more, increase it: \`fly volumes list -a topspin-website\` then \`fly volumes extend <id> -s 2 -a topspin-website\`.
+          If photos are missing, restart the machine (\`fly machine restart -a topspin-website\`) so deploy/media-sync.sh copies them again."
+          fi

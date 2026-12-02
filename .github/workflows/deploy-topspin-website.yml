@@ -29,6 +29,6 @@ jobs:
       - name: Deploy
         if: env.FLY_API_TOKEN != ''
         run: |
-          flyctl deploy --remote-only \
+          flyctl deploy --remote-only --ha=false \
             --build-arg SITE_URL="${SITE_URL:-https://topspin-website.fly.dev}" \
             --build-arg STAGING="${STAGING:-1}"

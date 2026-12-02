@@ -1,4 +1,3 @@
 build/wix-images.json
-media/*
-!media/.gitkeep
+build/media-manifest.txt
 node_modules/

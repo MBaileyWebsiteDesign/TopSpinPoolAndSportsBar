@@ -1,0 +1,50 @@
+# One-off (safe to re-run): moves the site's photos onto a Fly volume.
+# 1. Creates the 1 GB volume "topspin_media" in lhr if it doesn't exist.
+# 2. Removes machines that have no volume attached (a volume belongs to one
+#    machine), then deploys, so the app runs one machine with the volume at /data.
+# 3. Waits for deploy/media-sync.sh to copy every photo, then prints the
+#    photo count and disk usage from /media-status.json.
+name: Set up photo volume (Fly.io)
+on:
+  workflow_dispatch: {}
+concurrency: topspin-website
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      FLY_API_TOKEN: ${{ secrets.TOPSPIN_WEBSITE_FLY_TOKEN }}
+      APP: topspin-website
+      SITE_URL: ${{ vars.TOPSPIN_SITE_URL }}
+      STAGING: ${{ vars.TOPSPIN_STAGING }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Create the volume if needed
+        run: |
+          flyctl volumes list -a "$APP" --json > vols.json
+          cat vols.json
+          if [ "$(jq '[.[] | select(.name=="topspin_media")] | length' vols.json)" = "0" ]; then
+            flyctl volumes create topspin_media --region lhr --size 1 -a "$APP" --yes
+          fi
+      - name: Remove machines without the volume
+        run: |
+          flyctl machines list -a "$APP" --json > machines.json
+          jq -r '.[] | select(([.config.mounts[]?.volume] | length) == 0) | .id' machines.json | while read -r id; do
+            echo "destroying $id (no volume)"; flyctl machine destroy "$id" --force -a "$APP"
+          done
+      - name: Deploy with the volume
+        run: |
+          flyctl deploy --remote-only --ha=false \
+            --build-arg SITE_URL="${SITE_URL:-https://topspin-website.fly.dev}" \
+            --build-arg STAGING="${STAGING:-1}"
+      - name: Wait for the photos to copy
+        run: |
+          base="${SITE_URL:-https://topspin-website.fly.dev}"
+          for i in $(seq 1 60); do
+            s=$(curl -fsS "$base/media-status.json" || true)
+            echo "$s"
+            echo "$s" | grep -q '"state":"complete"' && break
+            sleep 20
+          done
+          echo "$s" | grep -q '"state":"complete"' || { echo "::error::photos not all copied yet - re-run or check fly logs"; exit 1; }
+          echo "$s" | jq -r '"Photos: \(.files_present)/\(.files_expected), photos use \(.media_kb/1024|floor) MB, disk \(.disk_used_percent)% used of \(.disk_kb/1024|floor) MB"' >> "$GITHUB_STEP_SUMMARY"
