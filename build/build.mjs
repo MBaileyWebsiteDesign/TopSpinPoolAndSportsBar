@@ -482,7 +482,7 @@ pages.push({
   eyebrow: "Sports bar", h1: "Live sport on the big screens", heroButtons: false,
   lead: "Sky Sports and TNT Sports on two big screens at Lodge Road. Catch the match, then rack up a frame.",
   ld: tvLd,
-  body: `<section class="block"><div class="wrap">
+  body: `<section class="block flush-top"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Sky Sports &amp; TNT Sports</p><h2>Two big screens, every big game</h2><p>We show both Sky Sports and TNT Sports on our two large TVs: one in the bar area and one in the pool area, so you can watch the game with a drink or between frames.</p></div>
   <div class="grid">
     <div class="card"><span class="icon">${ICON.tv}</span><h3>Bar area screen</h3><p>Settle in at the bar with food and a drink and watch the match on the big screen.</p></div>

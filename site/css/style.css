@@ -113,6 +113,7 @@ p { margin: 0 0 1em; }
 
 /* Sections */
 section.block { padding: clamp(56px, 8vw, 104px) 0; }
+section.block.flush-top { padding-top: 8px; }
 section.alt { background: var(--surface); border-block: 1px solid var(--line); }
 .section-head { max-width: 720px; margin-bottom: 36px; }
 .section-head p { color: var(--muted); font-size: 1.1rem; }
