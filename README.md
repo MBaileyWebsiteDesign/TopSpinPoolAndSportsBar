@@ -60,7 +60,9 @@ Home (logo link, not in the menu), Pool & Prices, Cue Care, Darts, Leagues & Tou
 - No shuffleboard anywhere.
 - Opening hours: Mon–Sat 11:00–midnight, Sunday 11:00–22:00, on separate lines.
 - "Get in touch" and the mobile "Enquire" button go to the contact form (`contact.html#contact-form`), not an email link.
-- Membership (£40/month, £400/year) includes access to the Cue Sense app (https://app.cuesense.co.uk; site https://cuesense.co.uk) to manage, monitor and improve your game.
+- Offers (`offersSection()` in build.mjs, Home and Pool & Prices `#offers`): 2 hours on a standard table £18; 1 hour of pool + 4-pint pitcher £25; Monday happy hour 50% off all drinks 4pm-5pm; Wednesday student special 20% off food, drinks and pool (valid student ID). Happy hour and student special also on Food & Drink and in the FAQ. Menu also has chicken burger & chips, cheeseburger & chips and sausage bap & a tea or coffee (price at the bar; no prices supplied). Added 30 Nov 2026.
+- No "not currently taking online payments" note on Home or Pool & Prices (removed 30 Nov 2026 at the client's request); the FAQ still says payment is at the bar.
+- Membership (£45/month, £450/year, raised from £40/£400 on 30 Nov 2026) includes access to the Cue Sense app (https://app.cuesense.co.uk; site https://cuesense.co.uk) to manage, monitor and improve your game.
 - Page header images: Darts, Groups and What's On use the original header images (owner preferred them). Real event photos are used further down the pages.
 - Home "Built for serious English pool" section uses `img/pool-closeup.jpg` (not the same photo as the hero).
 - Gallery split into three albums with their own pages, matching the old site; album filter buttons wrap into a 2×2 grid on phones.
