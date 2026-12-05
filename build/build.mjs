@@ -1,5 +1,5 @@
 // Builds the static Top Spin site into ../site. Run: SITE_URL=https://... node build/build.mjs
-import { writeFileSync, readFileSync, mkdirSync, rmSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync, rmSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 const OUT = new URL("../site/", import.meta.url);
 const SITE = (process.env.SITE_URL || "").replace(/\/$/, "");
@@ -415,7 +415,16 @@ const MENU_PHOTOS = {
   "jumbo hot dog": "d2bbc3_9e915a36ba384de694fe8880a01af018~mv2.jpg", "hot dog": "d2bbc3_9e915a36ba384de694fe8880a01af018~mv2.jpg",
   "chicken and chips": "d2bbc3_ca8b8deec62f49d4a0cf139ce0c6ad90~mv2.jpg", "chips": "d2bbc3_74733e9f403a4fd68c01514aa22e8055~mv2.jpg", "cheesy chips": "d2bbc3_ff3ef977cf3f4087bbfa1a62d562f446~mv2.jpg", "cheesey chips": "d2bbc3_ff3ef977cf3f4087bbfa1a62d562f446~mv2.jpg",
 };
+// Our own menu photos: site/img/menu/<item name in lower case, words joined by "-">.jpg (or .png/.webp),
+// e.g. "Bacon Bap and Tea or Coffee" -> bacon-bap-and-tea-or-coffee.jpg. These win over the old Wix photos.
+// MENU_PHOTO_ALIASES points other spellings used in Cue Sense at the same photo.
+const MENU_PHOTO_ALIASES = { "bacon bap and tea or coffe": "bacon bap and tea or coffee", "cheeseburger and chips": "cheese burger and chips" };
 const menuPhotos = Object.fromEntries(Object.entries(MENU_PHOTOS).map(([k, id]) => [k, img(id, 168, 168)]));
+for (const f of existsSync(new URL("img/menu/", OUT)) ? readdirSync(new URL("img/menu/", OUT)) : []) {
+  const m = /^([a-z0-9-]+)\.(jpe?g|png|webp)$/.exec(f);
+  if (m) menuPhotos[m[1].replace(/-/g, " ")] = `img/menu/${f}`;
+}
+for (const [from, to] of Object.entries(MENU_PHOTO_ALIASES)) if (menuPhotos[to] && !menuPhotos[from]) menuPhotos[from] = menuPhotos[to];
 const menuNames = MENU ? [...new Set(MENU.items.filter((i) => i.kind === "food").map((i) => i.name))] : [];
 const pizza = (name, mid) => `<div class="menu-item"><img src="${img(mid, 168, 168)}" alt="${name} pizza (illustration)" loading="lazy"><div><h3>14" ${name}</h3><p>Ideal for 2 people</p></div><span class="p">£12</span></div>`;
 const textItem = (name, desc = "") => `<div class="menu-item no-img"><div><h3>${name}</h3>${desc ? `<p>${desc}</p>` : ""}</div><span class="p ask">Price at the bar</span></div>`;

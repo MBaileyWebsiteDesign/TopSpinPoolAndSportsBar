@@ -14,7 +14,7 @@
 - Leagues: Top Spin Singles League, five divisions (Premier League to Division 5), run on Cue Sense (https://app.cuesense.co.uk)
 - Tournaments: announced in the Top Spin Facebook group (https://www.facebook.com/groups/1084847893069131/)
 - Cue care: full re-tip £25 (£15 with own tip), tip shaping, ball cleaning £2 per session
-- Menu (live from the bar, 2026-12-05; current prices at https://topspin-website.fly.dev/menus): Cheese Burger and Chips £7.50, Cheesey Chips £5.50, Chicken and Chips £7.00, Chicken Burger £5.50, Chicken Burger and Chips £7.50, Cheese Burger £5.50, Hot Dog £5.50
+- Menu (live from the bar, 2026-12-05; current prices at https://topspin-website.fly.dev/menus): BAcon Bap and Tea or Coffe £5.00, Cheese Burger £5.50, Cheese Burger and Chips £7.50, Cheesey Chips £5.50, Chicken and Chips £7.00, Chicken Burger £5.50, Chicken Burger and Chips £7.50, Hot Dog £5.50, Margherita Pizza £12.00, Meat Feast Pizza £12.00, Pepperoni Pizza £12.00, Sausage Bap and Tea or Coffee £5.00, Vegetarian Pizza £12.00
 - Facilities: car park, dogs allowed, family friendly, smoking area, real ale, live music
 
 ## Pages
@@ -22,7 +22,7 @@
 - [Pool Tables & Prices in Southampton](https://topspin-website.fly.dev/pool.html): Pool table prices at Top Spin Southampton: standard tables £10/hour, match tables £12/hour, 2 hours for £18, monthly membership £45. English and Chinese pool tables.
 - [Free Darts in Southampton](https://topspin-website.fly.dev/darts.html): Play darts for free at Top Spin, Southampton. Six quality dartboards, house darts to borrow, and two darts teams with league and practice nights on Mondays and Thursdays.
 - [Pool Leagues & Tournaments in Southampton](https://topspin-website.fly.dev/leagues.html): Join the Top Spin Singles League (five divisions, Premier to Division 5), weekly open pool tournaments, seasonal leagues, handicap nights and team events in Southampton.
-- [Food & Drink](https://topspin-website.fly.dev/menus): The Top Spin bar menu with live prices: Cheese Burger and Chips, Cheesey Chips, Chicken and Chips, Chicken Burger, plus real ale and drinks deals. Food served during opening hours.
+- [Food & Drink](https://topspin-website.fly.dev/menus): The Top Spin bar menu with live prices: BAcon Bap and Tea or Coffe, Cheese Burger, Cheese Burger and Chips, Cheesey Chips, plus real ale and drinks deals. Food served during opening hours.
 - [Live Sport in Southampton: Sky Sports & TNT Sports TV Guide](https://topspin-website.fly.dev/live-sport.html): Where to watch football in Southampton: Sky Sports and TNT Sports on two big screens at Top Spin, Lodge Road. Two-week TV guide of live games, plus food, drinks and pool.
 - [Group Bookings, Team Nights & Private Events](https://topspin-website.fly.dev/groups.html): Plan a group night out, team night or mini-tournament at Top Spin in Southampton. Block-book pool tables, add food and pitchers, and set custom formats and prizes.
 - [Cue Re-tipping & Pool Ball Cleaning in Southampton](https://topspin-website.fly.dev/cue-care.html): Professional cue re-tipping (£25, or £15 with your own tip), tip shaping and pool ball cleaning (£2 a session) at Top Spin Pool and Sports Bar, Southampton.
@@ -32,7 +32,7 @@
 - [Ladies Pool Tournament Photos](https://topspin-website.fly.dev/gallery-ladies-tournament.html): Photos from the Ladies' Pool Competition at Top Spin, held on 26 September 2026. 121 photos from Top Spin Pool and Sports Bar, Lodge Road, Southampton.
 - [Darts Tournament Photos](https://topspin-website.fly.dev/gallery-darts-tournament.html): Photos from the darts event at Top Spin on 26 September 2026. 53 photos from Top Spin Pool and Sports Bar, Lodge Road, Southampton.
 - [Highlights: Tournaments & Social Play](https://topspin-website.fly.dev/gallery-highlights.html): A selection of photos from Top Spin's tournaments and social play. 147 photos from Top Spin Pool and Sports Bar, Lodge Road, Southampton.
-- [Book a Pool Table](https://topspin-website.fly.dev/book.html): Book a pool table at Top Spin, Lodge Road, Southampton: Table 13, Match Tables 1-3 or the Chinese 8 Ball table. Pick a time online and pay at the bar.
+- [Book a Pool Table or Bar Table](https://topspin-website.fly.dev/book.html): Book a pool table at Top Spin, Lodge Road, Southampton: Table 13, Match Tables 1-3 or the Chinese 8 Ball table. Members can also book a bar table. Pay at the bar.
 - [Contact & Directions](https://topspin-website.fly.dev/contact.html): Contact Top Spin Pool and Sports Bar: 1st Floor, 88-90 Lodge Rd, Southampton SO14 6RF. Email info@TopSpinPoolAndSportsBar.co.uk or send an enquiry online.
 - [What's On](https://topspin-website.fly.dev/events.html): Upcoming pool knockouts, leagues, darts competitions and events at Top Spin Pool and Sports Bar, Lodge Road, Southampton.
 
