@@ -5,11 +5,18 @@
 # Repository variables (Settings > Variables): TOPSPIN_SITE_URL (default
 # https://topspin-website.fly.dev) and TOPSPIN_STAGING (default 1 = noindex;
 # set 0 when the real domain moves over).
+# Also runs when Cue Sense sends a repository_dispatch "cuesense-menu-updated"
+# (the venue's website menu changed), so the menu baked into /menus, its
+# structured data and llms.txt are rebuilt from the live feed. Rapid changes
+# collapse into one deploy: the concurrency group keeps only the newest
+# waiting run.
 name: Deploy Top Spin website (Fly.io)
 on:
   push:
     branches: [main]
   workflow_dispatch: {}
+  repository_dispatch:
+    types: [cuesense-menu-updated]
 concurrency: topspin-website
 jobs:
   deploy:

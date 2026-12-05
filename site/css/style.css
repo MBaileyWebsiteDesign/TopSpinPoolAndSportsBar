@@ -169,6 +169,16 @@ a.card:hover { border-color: var(--blue); transform: translateY(-2px); color: in
 .menu-item p { margin: 0; color: var(--muted); font-size: .95rem; }
 .menu-item .p { font: 700 1.5rem/1 var(--display); color: #fff; }
 .menu-item .p.ask { font: 600 .85rem/1.2 var(--body); color: var(--muted); text-align: right; max-width: 80px; }
+/* Live menu from Cue Sense (site/js/menu-render.js) */
+.menu-item .p .was { display: block; font: 600 .95rem/1 var(--body); color: var(--muted); text-align: right; margin-bottom: 4px; }
+.menu-badge { display: inline-block; margin-top: 6px; font: 700 .72rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; }
+.menu-badge.out { background: #ef44441f; color: #fca5a5; }
+.menu-badge.low { background: #f3c64f22; color: var(--gold); }
+.menu-badge.deal { background: #3f80f42b; color: #a9c6ff; }
+.menu-item.sold-out h3, .menu-item.sold-out .p { opacity: .55; }
+.menu-item.sold-out .p { text-decoration: line-through; }
+.menu-item.sold-out img { filter: grayscale(1); opacity: .6; }
+.menu-offers .offers { margin-top: 8px; }
 
 /* FAQ */
 .faq { display: grid; gap: 10px; max-width: 860px; }

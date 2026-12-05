@@ -180,7 +180,7 @@ ${body}
 <nav class="mobile-bar" aria-label="Quick actions"><a href="${MAPS}" rel="noopener">Directions</a><a href="contact.html#contact-form">Enquire</a><a class="primary" href="${BOOK_URL}">Book</a></nav>
 <script type="module" src="js/main.js"></script>
 ${body.includes("data-form=") ? `<script type="module" src="js/forms.js"></script>` : ""}
-${body.includes("data-booking") ? `<script type="module" src="js/booking.js"></script>` : ""}
+${body.includes("data-booking") ? `<script type="module" src="js/booking.js"></script>` : ""}${body.includes("data-menu ") ? `<script type="module" src="js/menu.js"></script>` : ""}
 </body>
 </html>`;
 }
@@ -382,17 +382,45 @@ pages.push({
 });
 
 // ---------- FOOD ----------
+// The menu comes from Cue Sense (Venue Summary page > Food, drink & offers, "Show on website" on).
+// The build bakes the current feed into menus.html, and site/js/menu.js refreshes it in the
+// browser, so changes show straight away. Cue Sense also triggers a redeploy when the menu
+// changes (repository_dispatch "cuesense-menu-updated", see the deploy workflow) so the baked
+// copy, structured data and llms.txt stay current. If the feed is off, empty or unreachable
+// at build time, the hand-written menu below is used instead.
+const VENUE_ID = "b7884d34-e6f4-4015-a149-1b5538cf5774";
+const MENU_FEED = `${BOOKING_API}/api/website/venues/${VENUE_ID}/menu`;
+const MR = await import("data:text/javascript;base64," + Buffer.from(readFileSync(new URL("../site/js/menu-render.js", import.meta.url))).toString("base64"));
+const MENU = await (async () => {
+  if (process.env.MENU_FEED === "off") return null;
+  try {
+    const res = await fetch(MENU_FEED, { signal: AbortSignal.timeout(10000), headers: { Accept: "application/json" } });
+    if (!res.ok) { console.log(`menu feed: HTTP ${res.status}, using the hand-written menu`); return null; }
+    const data = await res.json();
+    if (!MR.hasMenu(data)) { console.log("menu feed: no items, using the hand-written menu"); return null; }
+    console.log(`menu feed: ${data.items.length} items, ${data.offers.length} offers`);
+    return data;
+  } catch (e) {
+    console.log(`menu feed: ${e.message}, using the hand-written menu`);
+    return null;
+  }
+})();
+// Illustration photos for menu items, matched on the item name (lower case, "&" as "and").
+const MENU_PHOTOS = {
+  "14 margherita": "d2bbc3_55b3b99e877c450a97bbdbe010db26db~mv2.jpg", "margherita pizza": "d2bbc3_55b3b99e877c450a97bbdbe010db26db~mv2.jpg", "margherita": "d2bbc3_55b3b99e877c450a97bbdbe010db26db~mv2.jpg",
+  "14 vegetarian": "d2bbc3_5a3f1c6301a6454491da9318a575794a~mv2.jpg", "vegetarian pizza": "d2bbc3_5a3f1c6301a6454491da9318a575794a~mv2.jpg", "vegetarian": "d2bbc3_5a3f1c6301a6454491da9318a575794a~mv2.jpg",
+  "14 pepperoni": "d2bbc3_60f6618cb7ac428f80e53b3929c2049e~mv2.jpg", "pepperoni pizza": "d2bbc3_60f6618cb7ac428f80e53b3929c2049e~mv2.jpg", "pepperoni": "d2bbc3_60f6618cb7ac428f80e53b3929c2049e~mv2.jpg",
+  "14 meat feast": "d2bbc3_67af9f6dc53940d1b3afe13c7fb5e3ab~mv2.jpg", "meat feast pizza": "d2bbc3_67af9f6dc53940d1b3afe13c7fb5e3ab~mv2.jpg", "meat feast": "d2bbc3_67af9f6dc53940d1b3afe13c7fb5e3ab~mv2.jpg",
+  "chicken burger": "d2bbc3_498f05a5ff3743caa3da9f5c866402b3~mv2.jpg", "cheeseburger": "d2bbc3_cd0c7b8798ec4d0f83e6aa349b57b4e7~mv2.jpg", "cheese burger": "d2bbc3_cd0c7b8798ec4d0f83e6aa349b57b4e7~mv2.jpg",
+  "jumbo hot dog": "d2bbc3_9e915a36ba384de694fe8880a01af018~mv2.jpg", "hot dog": "d2bbc3_9e915a36ba384de694fe8880a01af018~mv2.jpg",
+  "chicken and chips": "d2bbc3_ca8b8deec62f49d4a0cf139ce0c6ad90~mv2.jpg", "chips": "d2bbc3_74733e9f403a4fd68c01514aa22e8055~mv2.jpg", "cheesy chips": "d2bbc3_ff3ef977cf3f4087bbfa1a62d562f446~mv2.jpg", "cheesey chips": "d2bbc3_ff3ef977cf3f4087bbfa1a62d562f446~mv2.jpg",
+};
+const menuPhotos = Object.fromEntries(Object.entries(MENU_PHOTOS).map(([k, id]) => [k, img(id, 168, 168)]));
+const menuNames = MENU ? [...new Set(MENU.items.filter((i) => i.kind === "food").map((i) => i.name))] : [];
 const pizza = (name, mid) => `<div class="menu-item"><img src="${img(mid, 168, 168)}" alt="${name} pizza (illustration)" loading="lazy"><div><h3>14" ${name}</h3><p>Ideal for 2 people</p></div><span class="p">£12</span></div>`;
 const textItem = (name, desc = "") => `<div class="menu-item no-img"><div><h3>${name}</h3>${desc ? `<p>${desc}</p>` : ""}</div><span class="p ask">Price at the bar</span></div>`;
 const plate = (name, mid) => `<div class="menu-item"><img src="${img(mid, 168, 168)}" alt="${name} (illustration)" loading="lazy"><div><h3>${name}</h3></div><span class="p ask">Price at the bar</span></div>`;
-pages.push({
-  file: "menus.html", heroImg: P.venue,
-  title: "Food & Drink | Pizza, Burgers & Bar Menu at Top Spin Southampton",
-  description: "The Top Spin bar menu: 14-inch pizzas for £12 (ideal for 2), chicken burgers, cheeseburgers, jumbo hot dogs and chips, plus real ale. Food served during opening hours.",
-  eyebrow: "Bar menu", h1: "Food &amp; drink", heroButtons: false,
-  lead: "Fuel for the frames. Pizzas made for sharing, burgers and bar favourites, served to your table.",
-  body: `<section class="block"><div class="wrap">
-  <div class="menu-section"><h2>Pizzas</h2><div class="menu-items">
+const staticMenu = `<div class="menu-section"><h2>Pizzas</h2><div class="menu-items">
     ${pizza("Margherita", "d2bbc3_55b3b99e877c450a97bbdbe010db26db~mv2.jpg")}
     ${pizza("Vegetarian", "d2bbc3_5a3f1c6301a6454491da9318a575794a~mv2.jpg")}
     ${pizza("Pepperoni", "d2bbc3_60f6618cb7ac428f80e53b3929c2049e~mv2.jpg")}
@@ -410,12 +438,33 @@ pages.push({
   </div></div>
   <div class="menu-section"><h2>Sausage baps</h2><div class="menu-items">
     ${textItem("Sausage bap &amp; a tea or coffee", "A sausage bap served with a hot drink")}
-  </div></div>
+  </div></div>`;
+const staticMenuLd = { "@context": "https://schema.org", "@type": "Menu", name: "Top Spin bar menu", hasMenuSection: [
+  { "@type": "MenuSection", name: "Pizzas", hasMenuItem: ["Margherita", "Vegetarian", "Pepperoni", "Meat Feast"].map((n) => ({ "@type": "MenuItem", name: `14" ${n}`, description: "Ideal for 2 people", offers: { "@type": "Offer", price: 12, priceCurrency: "GBP" } })) },
+  { "@type": "MenuSection", name: "Burgers & more", hasMenuItem: ["Chicken burger", "Cheeseburger", "Jumbo hot dog", "Chicken and chips", "Chips", "Cheesy chips", "Chicken burger and chips", "Cheeseburger and chips"].map((n) => ({ "@type": "MenuItem", name: n })) },
+  { "@type": "MenuSection", name: "Sausage baps", hasMenuItem: ["Sausage bap and a tea or coffee"].map((n) => ({ "@type": "MenuItem", name: n })) },
+] };
+const menuDescription = (() => {
+  if (!MENU) return "The Top Spin bar menu: 14-inch pizzas for £12 (ideal for 2), chicken burgers, cheeseburgers, jumbo hot dogs and chips, plus real ale. Food served during opening hours.";
+  let list = "";
+  for (const n of menuNames.length ? menuNames : MENU.items.map((i) => i.name)) { const next = list ? `${list}, ${n}` : n; if (next.length > 90) break; list = next; }
+  return `The Top Spin bar menu with live prices: ${list}${list ? ", " : ""}plus real ale and drinks deals. Food served during opening hours.`;
+})();
+pages.push({
+  file: "menus.html", heroImg: P.venue,
+  title: "Food & Drink | Bar Menu & Prices at Top Spin Southampton",
+  description: menuDescription,
+  eyebrow: "Bar menu", h1: "Food &amp; drink", heroButtons: false,
+  lead: "Fuel for the frames. Bar food and drinks served to your table.",
+  body: `<section class="block"><div class="wrap">
+  <div data-menu data-menu-feed="${MENU_FEED}" aria-live="polite">${MENU ? MR.renderMenu(MENU, menuPhotos) : staticMenu}</div>
+  <p class="muted small" data-menu-updated${MENU ? "" : " hidden"}>${MENU ? MR.updatedText(MENU) : ""}</p>
   <p class="muted small">Images are for illustration purposes only. Due to leagues or special occasions, food may finish an hour early.</p>
+  <script type="application/json" id="menu-photos">${JSON.stringify(menuPhotos)}</script>
 </div></section>
 <section class="block alt"><div class="wrap split">
   <div>
-    <p class="eyebrow">At the bar</p><h2>Drinks</h2>
+    <p class="eyebrow">At the bar</p><h2>Drinks deals</h2>
     <p>A full bar including real ale. Make it a night with our pool-and-pitcher deal: <strong>1 hour of pool and a 4-pint pitcher for £25</strong>.</p>
     <p><strong>Monday happy hour:</strong> 50% off all drinks, 4pm – 5pm.<br><strong>Wednesday student special:</strong> 20% off food, drinks and pool (valid student ID required). <a href="pool.html#offers">See all offers</a>.</p>
     <h3 style="margin-top:28px">Food serving times</h3>
@@ -423,11 +472,7 @@ pages.push({
   </div>
   <div class="photo"><img src="${img(P.league, 900, 700)}" alt="A player lining up a shot at Top Spin" loading="lazy"></div>
 </div></section>`,
-  ld: [{ "@context": "https://schema.org", "@type": "Menu", name: "Top Spin bar menu", hasMenuSection: [
-    { "@type": "MenuSection", name: "Pizzas", hasMenuItem: ["Margherita", "Vegetarian", "Pepperoni", "Meat Feast"].map((n) => ({ "@type": "MenuItem", name: `14" ${n}`, description: "Ideal for 2 people", offers: { "@type": "Offer", price: 12, priceCurrency: "GBP" } })) },
-    { "@type": "MenuSection", name: "Burgers & more", hasMenuItem: ["Chicken burger", "Cheeseburger", "Jumbo hot dog", "Chicken and chips", "Chips", "Cheesy chips", "Chicken burger and chips", "Cheeseburger and chips"].map((n) => ({ "@type": "MenuItem", name: n })) },
-    { "@type": "MenuSection", name: "Sausage baps", hasMenuItem: ["Sausage bap and a tea or coffee"].map((n) => ({ "@type": "MenuItem", name: n })) },
-  ] }],
+  ld: [MENU ? MR.menuLd(MENU) : staticMenuLd],
 });
 
 // ---------- LIVE SPORT ----------
@@ -805,7 +850,7 @@ for (const i of tvItems) writeFileSync(new URL(`cal/${calFile(i)}`, OUT), calEve
 // robots, sitemap, llms.txt
 const base = SITE || LIVE;
 writeFileSync(new URL("robots.txt", OUT), `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
-writeFileSync(new URL("sitemap.xml", OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.file !== "404.html").map((p) => `<url><loc>${base}/${pathOf(p.file)}</loc><lastmod>${p.file === "live-sport.html" ? TV.updated : "2026-10-13"}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync(new URL("sitemap.xml", OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.file !== "404.html").map((p) => `<url><loc>${base}/${pathOf(p.file)}</loc><lastmod>${p.file === "live-sport.html" ? TV.updated : p.file === "menus.html" && MENU ? MENU.generatedAt.slice(0, 10) : "2026-10-13"}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(new URL("llms.txt", OUT), `# Top Spin Pool and Sports Bar
 
 > Pool hall and sports bar on the first floor at 88-90 Lodge Road, Southampton SO14 6RF, UK. English pool tables, Chinese pool tables, six free dartboards, live sport on big screens (Sky Sports, TNT Sports), food and drink, pool leagues and tournaments.
@@ -822,7 +867,7 @@ writeFileSync(new URL("llms.txt", OUT), `# Top Spin Pool and Sports Bar
 - Leagues: Top Spin Singles League, five divisions (Premier League to Division 5), run on Cue Sense (${LEAGUE_APP})
 - Tournaments: announced in the Top Spin Facebook group (${FB_GROUP})
 - Cue care: full re-tip £25 (£15 with own tip), tip shaping, ball cleaning £2 per session
-- Food: 14" pizzas £12 (Margherita, Vegetarian, Pepperoni, Meat Feast), burgers (also with chips), jumbo hot dog, chicken and chips, chips, cheesy chips, sausage bap with tea or coffee
+${MENU ? `- Menu (live from the bar, ${MENU.generatedAt.slice(0, 10)}; current prices at ${base}/menus): ${MENU.items.map((i) => `${i.name} ${MR.money(i.offerPrice != null && i.offerPrice < i.price ? i.offerPrice : i.price)}${i.status === "sold_out" ? " (sold out)" : ""}`).join(", ")}` : `- Food: 14" pizzas £12 (Margherita, Vegetarian, Pepperoni, Meat Feast), burgers (also with chips), jumbo hot dog, chicken and chips, chips, cheesy chips, sausage bap with tea or coffee`}
 - Facilities: car park, dogs allowed, family friendly, smoking area, real ale, live music
 
 ## Pages

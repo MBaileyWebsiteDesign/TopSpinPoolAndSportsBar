@@ -14,7 +14,7 @@
 - Leagues: Top Spin Singles League, five divisions (Premier League to Division 5), run on Cue Sense (https://app.cuesense.co.uk)
 - Tournaments: announced in the Top Spin Facebook group (https://www.facebook.com/groups/1084847893069131/)
 - Cue care: full re-tip £25 (£15 with own tip), tip shaping, ball cleaning £2 per session
-- Food: 14" pizzas £12 (Margherita, Vegetarian, Pepperoni, Meat Feast), burgers (also with chips), jumbo hot dog, chicken and chips, chips, cheesy chips, sausage bap with tea or coffee
+- Menu (live from the bar, 2026-12-05; current prices at https://topspin-website.fly.dev/menus): Cheese Burger and Chips £7.50, Cheesey Chips £5.50, Chicken and Chips £7.00, Chicken Burger £5.50, Chicken Burger and Chips £7.50, Cheese Burger £5.50, Hot Dog £5.50
 - Facilities: car park, dogs allowed, family friendly, smoking area, real ale, live music
 
 ## Pages
@@ -22,7 +22,7 @@
 - [Pool Tables & Prices in Southampton](https://topspin-website.fly.dev/pool.html): Pool table prices at Top Spin Southampton: standard tables £10/hour, match tables £12/hour, 2 hours for £18, monthly membership £45. English and Chinese pool tables.
 - [Free Darts in Southampton](https://topspin-website.fly.dev/darts.html): Play darts for free at Top Spin, Southampton. Six quality dartboards, house darts to borrow, and two darts teams with league and practice nights on Mondays and Thursdays.
 - [Pool Leagues & Tournaments in Southampton](https://topspin-website.fly.dev/leagues.html): Join the Top Spin Singles League (five divisions, Premier to Division 5), weekly open pool tournaments, seasonal leagues, handicap nights and team events in Southampton.
-- [Food & Drink](https://topspin-website.fly.dev/menus): The Top Spin bar menu: 14-inch pizzas for £12 (ideal for 2), chicken burgers, cheeseburgers, jumbo hot dogs and chips, plus real ale. Food served during opening hours.
+- [Food & Drink](https://topspin-website.fly.dev/menus): The Top Spin bar menu with live prices: Cheese Burger and Chips, Cheesey Chips, Chicken and Chips, Chicken Burger, plus real ale and drinks deals. Food served during opening hours.
 - [Live Sport in Southampton: Sky Sports & TNT Sports TV Guide](https://topspin-website.fly.dev/live-sport.html): Where to watch football in Southampton: Sky Sports and TNT Sports on two big screens at Top Spin, Lodge Road. Two-week TV guide of live games, plus food, drinks and pool.
 - [Group Bookings, Team Nights & Private Events](https://topspin-website.fly.dev/groups.html): Plan a group night out, team night or mini-tournament at Top Spin in Southampton. Block-book pool tables, add food and pitchers, and set custom formats and prizes.
 - [Cue Re-tipping & Pool Ball Cleaning in Southampton](https://topspin-website.fly.dev/cue-care.html): Professional cue re-tipping (£25, or £15 with your own tip), tip shaping and pool ball cleaning (£2 a session) at Top Spin Pool and Sports Bar, Southampton.
@@ -38,12 +38,6 @@
 
 ## Live sport on TV at Top Spin (Sky Sports and TNT Sports, next two weeks)
 Two large TVs, one in the bar area and one in the pool area. Customers can ask for a particular game, sport or fixture. Full guide: https://topspin-website.fly.dev/live-sport.html#tv-guide (updated 2026-12-02)
-- Wed, 2 Dec 2026 19:30: Liverpool v Sunderland (Premier League), Sky Sports Main Event
-- Wed, 2 Dec 2026 20:15: Newcastle United v Manchester United (Premier League), Sky Sports Premier League
-- Wed, 2 Dec 2026 20:15: Brentford v Arsenal (Premier League), Sky Sports Football
-- Thu, 3 Dec 2026 20:00: Tottenham Hotspur v Fulham (Premier League), Sky Sports Main Event
-- Fri, 4 Dec 2026 19:30: Wimborne Town v Bradford City (FA Cup second round), TNT Sports 1
-- Fri, 4 Dec 2026 20:00: Sheffield United v West Ham United (Championship), Sky Sports Main Event
 - Sat, 5 Dec 2026 12:30: Chelsea v Liverpool (Premier League), TNT Sports 1
 - Sat, 5 Dec 2026 12:30: Bolton Wanderers v Blackburn Rovers (Championship), Sky Sports Main Event
 - Sat, 5 Dec 2026 17:30: Nottingham Forest v Brighton & Hove Albion (Premier League), Sky Sports Main Event

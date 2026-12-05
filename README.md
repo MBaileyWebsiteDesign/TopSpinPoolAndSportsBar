@@ -59,6 +59,12 @@ Home (logo link, not in the menu), Pool & Prices, Cue Care, Darts, Leagues & Tou
 
 - The new site does not use Wix at all (hosting, forms, booking).
 - Food & Drink lives at /menus (same address as the old site); /food-drink.html redirects there. Cue Care is in the top menu.
+- Food & Drink menu comes from Cue Sense (5 Dec 2026). Top Spin manage items, prices, stock and offers on the Cue Sense Venue Summary page (Venue Managers / Overall Admins), with "Show on website" switched on. Feed: `https://app.cuesense.co.uk/api/website/venues/b7884d34-e6f4-4015-a149-1b5538cf5774/menu` (JSON, CORS open, no-store, never includes stock counts).
+  - `site/js/menu-render.js` turns the feed into HTML (offer cards, then Food / Drinks / More grouped by section; Sold out / Low stock / Offer badges; offer price shown against the item). Shared by the build and the browser.
+  - `build/build.mjs` bakes the feed into menus.html at deploy time (plus schema.org Menu, the menus sitemap lastmod and the llms.txt menu line). If the feed is off, empty or unreachable, the old hand-written menu (`staticMenu`) is used. `MENU_FEED=off` forces the hand-written menu.
+  - `site/js/menu.js` re-reads the feed when the page opens, when the tab is shown again and every 2 minutes, so changes show without a deploy.
+  - Cue Sense also sends a GitHub `repository_dispatch` (`cuesense-menu-updated`) after a menu change, which redeploys the site so the baked copy stays current for search engines (deploy workflow).
+  - Item photos are matched by name in `MENU_PHOTOS` (build.mjs); items with no match show as text cards.
 - Top menu has no Home item (the logo links home). Full menu from 1000px wide (compact between 1000 and 1240px, "Leagues & Tournaments" shown as "Leagues"); menu button below 1000px.
 - Responsive check (3 Nov 2026): all pages at phone 390px, tablet 768px, tablet landscape 1024px, laptop 1366px and desktop 1920px - no sideways scrolling; fixed logo/menu overlap on wide screens, 44px mobile bottom-bar buttons, home heading fitting 320px phones, small labels raised to 12-13px. Re-check after big layout changes.
 - Six free dartboards (not two). Darts page shows the World Darts Championship wall plus a "Six boards, four spots" section: second double board, two single boards.
