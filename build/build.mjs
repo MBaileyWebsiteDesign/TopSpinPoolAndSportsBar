@@ -180,7 +180,7 @@ ${body}
 <nav class="mobile-bar" aria-label="Quick actions"><a href="${MAPS}" rel="noopener">Directions</a><a href="contact.html#contact-form">Enquire</a><a class="primary" href="${BOOK_URL}">Book</a></nav>
 <script type="module" src="js/main.js"></script>
 ${body.includes("data-form=") ? `<script type="module" src="js/forms.js"></script>` : ""}
-${body.includes("data-booking") ? `<script type="module" src="js/booking.js"></script>` : ""}${body.includes("data-menu ") ? `<script type="module" src="js/menu.js"></script>` : ""}
+${body.includes("data-booking") ? `<script type="module" src="js/booking.js"></script>` : ""}${body.includes("data-member-booking") ? `<script type="module" src="js/member-booking.js"></script>` : ""}${body.includes("data-menu ") ? `<script type="module" src="js/menu.js"></script>` : ""}
 </body>
 </html>`;
 }
@@ -745,17 +745,23 @@ ${lightbox}
 
 // ---------- BOOK A TABLE ----------
 // Booking runs on Cue Sense (members in the app, everyone else here). No online payment - pay at the bar.
+// Two tabs: Pool tables (anyone, js/booking.js) and Bar tables (members only: sign in
+// with the Cue Sense app account, js/member-booking.js). #bar opens the bar tab.
 pages.push({
   file: "book.html", heroImg: P.tables,
-  title: "Book a Pool Table | Top Spin Pool and Sports Bar, Southampton",
-  description: "Book a pool table at Top Spin, Lodge Road, Southampton: Table 13, Match Tables 1-3 or the Chinese 8 Ball table. Pick a time online and pay at the bar.",
+  title: "Book a Pool Table or Bar Table | Top Spin Pool and Sports Bar, Southampton",
+  description: "Book a pool table at Top Spin, Lodge Road, Southampton: Table 13, Match Tables 1-3 or the Chinese 8 Ball table. Members can also book a bar table. Pay at the bar.",
   eyebrow: "Book a table", h1: "Book a table", heroButtons: false,
-  lead: "Choose your table, day and time. There's nothing to pay online — you pay at the bar on the day.",
+  lead: "Book a pool table online, or, if you're a member, one of our bar tables. There's nothing to pay online — you pay at the bar on the day.",
   body: `<section class="block"><div class="wrap split" style="align-items:start">
-  <div data-booking data-api="${BOOKING_API}" aria-live="polite"><div class="bk-card"><p class="muted">Loading available tables…</p><noscript><p>Online booking needs JavaScript. Please <a href="contact.html#contact-form">send us a message</a> instead.</p></noscript></div></div>
+  <div>
+  <div class="bk-tabs" role="tablist" aria-label="What would you like to book?"><button type="button" role="tab" id="tab-pool" aria-controls="panel-pool" aria-selected="true" class="on" data-book-tab="pool">Pool tables</button><button type="button" role="tab" id="tab-bar" aria-controls="panel-bar" aria-selected="false" tabindex="-1" data-book-tab="bar">Bar tables <span class="bk-badge">Members</span></button></div>
+  <div id="panel-pool" role="tabpanel" aria-labelledby="tab-pool" data-booking data-api="${BOOKING_API}" aria-live="polite"><div class="bk-card"><p class="muted">Loading available tables…</p><noscript><p>Online booking needs JavaScript. Please <a href="contact.html#contact-form">send us a message</a> instead.</p></noscript></div></div>
+  <div id="panel-bar" role="tabpanel" aria-labelledby="tab-bar" data-member-booking data-api="${BOOKING_API}" aria-live="polite" hidden><div class="bk-card"><p class="muted">Loading…</p></div></div>
+  </div>
   <div>
     <h2 style="font-size:2rem">Good to know</h2>
-    <ul class="ticks"><li>Pay at the bar — no card details online</li><li>We email your confirmation, with a link to move or cancel</li><li>Members can also book in the <a href="${LEAGUE_APP}" rel="noopener">Cue Sense app</a></li><li>Booking for a group or team night? <a href="groups.html">Send a group enquiry</a></li></ul>
+    <ul class="ticks"><li>Pay at the bar — no card details online</li><li>Pool tables: anyone can book here. We email your confirmation, with a link to move or cancel</li><li>Bar tables: members only. Sign in with your <a href="${LEAGUE_APP}" rel="noopener">Cue Sense app</a> account</li><li>Members can also book in the <a href="${LEAGUE_APP}" rel="noopener">Cue Sense app</a></li><li>Booking for a group or team night? <a href="groups.html">Send a group enquiry</a></li></ul>
     <p><a href="pool.html">See all table prices and offers</a></p>
     ${hoursTable()}
   </div>

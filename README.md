@@ -49,6 +49,8 @@ Real domain later: `fly certs add www.topspinpoolandsportsbar.co.uk -a topspin-w
 | Newsletter | `newsletter` | Home, Pool, What's On |
 | Cue care request | `cuecare` | Cue Care |
 
+Book a table (book.html) has two tabs: **Pool tables** (anyone, `site/js/booking.js`, guest booking) and **Bar tables** (members only, `site/js/member-booking.js`; `book.html#bar` opens it). Bar tables need the member to sign in with their Cue Sense app email and password; Cue Sense checks the Top Spin membership and shows "incorrect details", "membership expired" or "no membership" as needed, then books into their Cue Sense account. Bar tables are set up in Cue Sense: Tables card (Bar tables count) and the Table booking card (tick them as bookable, name, price, Members only). It only works once Top Spin is on Cue Sense table booking, not Wix.
+
 Fields are defined in `site/js/forms.js` and checked again in `server/src/routes/venueForms.js` (change both). The Cue Sense app only accepts entries and bookings from the website addresses listed on the venue's Table booking card.
 
 ## Pages

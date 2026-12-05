@@ -207,7 +207,7 @@ a.card:hover { border-color: var(--blue); transform: translateY(-2px); color: in
 .site-form .field { display: grid; gap: 6px; }
 .site-form label, .site-form legend { font-weight: 600; font-size: .98rem; }
 .site-form .req { color: var(--chalk); margin-left: 3px; }
-.site-form input[type=text], .site-form input[type=email], .site-form input[type=tel], .site-form input[type=url], .site-form input[type=number], .site-form input[type=date], .site-form input[type=time], .site-form select, .site-form textarea {
+.site-form input[type=text], .site-form input[type=email], .site-form input[type=password], .site-form input[type=tel], .site-form input[type=url], .site-form input[type=number], .site-form input[type=date], .site-form input[type=time], .site-form select, .site-form textarea {
   width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit;
 }
 .site-form textarea { min-height: 130px; resize: vertical; }
@@ -417,6 +417,23 @@ section.alt .offer-card { background: radial-gradient(500px 200px at 100% 0%, #f
 .bk-summary div { display: grid; grid-template-columns: 90px 1fr; gap: 10px; }
 .bk-summary dt { color: var(--muted); }
 .bk-summary dd { margin: 0; font-weight: 600; }
+/* Pool / Bar tabs and members-only bar booking (js/member-booking.js) */
+.bk-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.bk-tabs button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; color: var(--text); font: 700 1.05rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.bk-tabs button.on { background: var(--blue); color: #fff; }
+.bk-badge { display: inline-block; margin-left: 6px; padding: 4px 7px; border-radius: 999px; background: #f3c64f22; color: var(--gold); font: 700 .7rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; vertical-align: 2px; }
+.bk-tabs button.on .bk-badge { background: #ffffff26; color: #fff; }
+@media (max-width: 560px) { .bk-tabs { display: flex; flex-wrap: nowrap; width: 100%; box-sizing: border-box; } .bk-tabs button { flex: 1; padding: 0 10px; font-size: .98rem; } .bk-tabs .bk-badge { display: none; } }
+.bk-members { display: grid; gap: 8px; padding: 14px 16px; margin-bottom: 22px; border-radius: 12px; border: 1px solid #f3c64f55; background: #f3c64f12; color: #f6e3b0; }
+.bk-members .bk-badge { margin: 0; justify-self: start; }
+.bk-members p { margin: 0; }
+.bk-login { display: grid; gap: 14px; max-width: 460px; }
+.bk-login .bk-step { margin: 0 !important; }
+.bk-login-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.bk-alert { margin: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid #ff6b6b66; background: #ff6b6b14; }
+.bk-warn-title { color: var(--gold); }
+.bk-signed { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; padding: 10px 14px; margin-bottom: 22px; border-radius: 10px; background: #4cc38a14; border: 1px solid #4cc38a55; }
+.bk-link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--chalk); font: 600 1rem var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* Checkboxes and radios keep their size inside flex labels; long headings never run off a phone screen. */
 .site-form .opt input, .bk-form .opt input { flex: 0 0 auto; }
