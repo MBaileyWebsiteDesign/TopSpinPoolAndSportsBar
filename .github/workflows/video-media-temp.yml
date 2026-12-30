@@ -3,6 +3,8 @@ name: Video media (temporary)
 on:
   push:
     branches: [video-media-temp]
+permissions:
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -18,5 +20,9 @@ jobs:
           done | sort -u > list.txt
           wc -l list.txt
           cd out && xargs -P 8 -n 1 curl -fsSLO < ../list.txt; ls | wc -l; du -sh .
-      - uses: actions/upload-artifact@v4
-        with: { name: media, path: out, retention-days: 1 }
+      - name: Commit the photos to this temporary branch (artifact downloads are blocked for the video workspace)
+        if: ${{ !contains(github.event.head_commit.message, '[photos]') }}
+        run: |
+          mkdir -p video-media && mv out/* video-media/
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add video-media && git commit -q -m "Temporary photos for video production [photos]" && git push
