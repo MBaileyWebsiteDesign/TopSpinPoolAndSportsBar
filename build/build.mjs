@@ -10,6 +10,11 @@ const BOOK_URL = "book.html";
 // Override with BOOKING_API=https://dev.poolmanager.cuesense.co.uk to test against the staging app.
 const BOOKING_API = (process.env.BOOKING_API || "https://app.cuesense.co.uk").replace(/\/$/, "");
 const EMAIL = "info@TopSpinPoolAndSportsBar.co.uk";
+// Phone and WhatsApp (same number)
+const PHONE = "07541 155449";
+const TEL = "tel:+447541155449";
+const WHATSAPP = "https://wa.me/447541155449";
+const PHONE_LINKS = `<a href="${TEL}">${PHONE}</a> (call or <a href="${WHATSAPP}" rel="noopener">WhatsApp</a>)`;
 const ADDRESS = "1st Floor, 88–90 Lodge Rd, Southampton SO14 6RF";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=Top+Spin+Pool+and+Sports+Bar+88-90+Lodge+Road+Southampton+SO14+6RF";
 const SOCIAL = {
@@ -83,6 +88,7 @@ const BUSINESS_LD = {
   logo: `https://static.wixstatic.com/media/${P.logo}`,
   image: [`https://static.wixstatic.com/media/${P.hero}`, `https://static.wixstatic.com/media/${P.venue}`],
   email: EMAIL,
+  telephone: "+44 7541 155449",
   address: { "@type": "PostalAddress", streetAddress: "1st Floor, 88-90 Lodge Road", addressLocality: "Southampton", postalCode: "SO14 6RF", addressCountry: "GB" },
   geo: { "@type": "GeoCoordinates", latitude: 50.9193473, longitude: -1.3999192 },
   hasMap: MAPS,
@@ -161,7 +167,7 @@ ${body}
       </div>
       <div>
         <h4>Visit</h4>
-        <address style="font-style:normal" class="small">${ADDRESS}<br><a href="${MAPS}" rel="noopener">Get directions</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><span class="muted">Phone: coming soon</span></address>
+        <address style="font-style:normal" class="small">${ADDRESS}<br><a href="${MAPS}" rel="noopener">Get directions</a><br><a href="${TEL}">${PHONE}</a><br><a href="${WHATSAPP}" rel="noopener">WhatsApp us</a><br><a href="mailto:${EMAIL}">${EMAIL}</a></address>
       </div>
       <div>
         <h4>Opening hours</h4>
@@ -193,7 +199,7 @@ const newsletter = `<section class="block"><div class="wrap"><div class="cta">
 const strip = `<div class="strip"><div class="wrap">
   <div><strong>Find us</strong><span>${ADDRESS}</span></div>
   <div><strong>Opening hours</strong><span>Mon–Sat: 11:00 – midnight<br>Sunday: 11:00 – 22:00</span></div>
-  <div><strong>Get in touch</strong><span><a href="contact.html#contact-form">Send us a message</a></span></div>
+  <div><strong>Get in touch</strong><span><a href="${TEL}">${PHONE}</a><br><a href="${WHATSAPP}" rel="noopener">WhatsApp</a> · <a href="contact.html#contact-form">Send us a message</a></span></div>
 </div></div>`;
 
 const offersSection = (alt = false) => `<section class="block${alt ? " alt" : ""}" id="offers"><div class="wrap">
@@ -527,11 +533,12 @@ const calEvent = (i) => {
     `${ADDRESS}`,
     `Directions: ${MAPS}`,
     `Open Monday to Saturday 11:00 to midnight, Sunday 11:00 to 22:00`,
+    `Phone or WhatsApp: ${PHONE} (${WHATSAPP})`,
     `Email: ${EMAIL}`,
     ``,
     `Broadcasters sometimes move games, so check with the bar before you travel. Full TV guide: ${base}/live-sport.html`,
   ].join("\n");
-  const html = `<p><b>${esc(i.title)}</b><br>${esc(i.competition)} · ${esc(i.sport)}</p><p><b>${startWord}:</b> ${esc(when)}<br><b>Channel:</b> ${esc(i.channel)}</p><p>Watch it live on the big screens at Top Spin Pool and Sports Bar. We show both Sky Sports and TNT Sports on our two large TVs: one in the bar area and one in the pool area.</p><p><b>Make a night of it</b></p><ul><li>14&quot; pizzas made for sharing</li><li>1 hour of pool and a 4-pint pitcher for £25</li><li>Six free dartboards</li><li><a href="${base}/book.html">Book a table</a></li></ul><p><b>Top Spin Pool and Sports Bar</b><br>${esc(ADDRESS)}<br><a href="${MAPS}">Get directions</a><br>Open Monday to Saturday 11:00 to midnight, Sunday 11:00 to 22:00<br><a href="mailto:${EMAIL}">${EMAIL}</a></p><p>Broadcasters sometimes move games, so check with the bar before you travel. <a href="${base}/live-sport.html">Full TV guide</a></p>`;
+  const html = `<p><b>${esc(i.title)}</b><br>${esc(i.competition)} · ${esc(i.sport)}</p><p><b>${startWord}:</b> ${esc(when)}<br><b>Channel:</b> ${esc(i.channel)}</p><p>Watch it live on the big screens at Top Spin Pool and Sports Bar. We show both Sky Sports and TNT Sports on our two large TVs: one in the bar area and one in the pool area.</p><p><b>Make a night of it</b></p><ul><li>14&quot; pizzas made for sharing</li><li>1 hour of pool and a 4-pint pitcher for £25</li><li>Six free dartboards</li><li><a href="${base}/book.html">Book a table</a></li></ul><p><b>Top Spin Pool and Sports Bar</b><br>${esc(ADDRESS)}<br><a href="${MAPS}">Get directions</a><br>Open Monday to Saturday 11:00 to midnight, Sunday 11:00 to 22:00<br><a href="${TEL}">${PHONE}</a> (call or <a href="${WHATSAPP}">WhatsApp</a>)<br><a href="mailto:${EMAIL}">${EMAIL}</a></p><p>Broadcasters sometimes move games, so check with the bar before you travel. <a href="${base}/live-sport.html">Full TV guide</a></p>`;
   const uid = createHash("sha1").update(`${i.date}|${i.start}|${i.title}`).digest("hex").slice(0, 20);
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Top Spin Pool and Sports Bar//TV guide//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT", `UID:${uid}@topspinpoolandsportsbar.co.uk`, `DTSTAMP:${icsDate(new Date())}`, `DTSTART:${icsDate(startUtc)}`, `DTEND:${icsDate(endUtc)}`,
@@ -617,6 +624,7 @@ pages.push({
     <p class="eyebrow">What we can do</p><h2>Your night, your format</h2>
     <ul class="ticks"><li>Block-book tables for your group</li><li>Host your own team night or mini-tournament</li><li>Custom formats and prize structures</li><li>14" pizzas (ideal for 2) and 4-pint pitchers for the table</li><li>Free darts and live sport on the big screens</li></ul>
     <p class="muted">Send us a few details — your preferred date, roughly how many people and what you have in mind — and the team will come back to you.</p>
+    <p>Rather talk it through? Call ${PHONE_LINKS}.</p>
   </div>
   <div class="form-card"><h3>Send an enquiry</h3><div data-form="enquiry" data-api="${BOOKING_API}" id="groups-form"></div></div>
 </div></section>`,
@@ -692,7 +700,7 @@ const FAQ = [
   ["Is there parking?", "Yes, there's a car park."],
   ["Are dogs allowed?", "Yes, dogs are allowed."],
   ["Are you family friendly?", "Yes, Top Spin is family friendly."],
-  ["What's your phone number?", `Our phone line is coming soon. In the meantime, email <a href="mailto:${EMAIL}">${EMAIL}</a> or use our <a href="contact.html">contact form</a>.`],
+  ["What's your phone number?", `Call us on <a href="${TEL}">${PHONE}</a>, or message the same number on <a href="${WHATSAPP}" rel="noopener">WhatsApp</a>. You can also email <a href="mailto:${EMAIL}">${EMAIL}</a> or use our <a href="contact.html">contact form</a>.`],
 ];
 pages.push({
   file: "faq.html", heroImg: P.tables,
@@ -770,7 +778,7 @@ pages.push({
   </div>
   <div>
     <h2 style="font-size:2rem">Good to know</h2>
-    <ul class="ticks"><li>Pay at the bar — no card details online</li><li>Pool tables: anyone can book here. We email your confirmation, with a link to move or cancel</li><li>Bar tables: members only. Sign in with your <a href="${LEAGUE_APP}" rel="noopener">Cue Sense app</a> account</li><li>Members can also book in the <a href="${LEAGUE_APP}" rel="noopener">Cue Sense app</a></li><li>Booking for a group or team night? <a href="groups.html">Send a group enquiry</a></li></ul>
+    <ul class="ticks"><li>Pay at the bar — no card details online</li><li>Pool tables: anyone can book here. We email your confirmation, with a link to move or cancel</li><li>Bar tables: members only. Sign in with your <a href="${LEAGUE_APP}" rel="noopener">Cue Sense app</a> account</li><li>Members can also book in the <a href="${LEAGUE_APP}" rel="noopener">Cue Sense app</a></li><li>Booking for a group or team night? <a href="groups.html">Send a group enquiry</a></li><li>Questions about a booking? Call ${PHONE_LINKS}</li></ul>
     <p><a href="pool.html">See all table prices and offers</a></p>
     ${hoursTable()}
   </div>
@@ -789,7 +797,7 @@ pages.push({
   <div>
     <h2 style="font-size:2rem">Visit us</h2>
     <p>${ADDRESS}<br><a href="${MAPS}" rel="noopener">Get directions</a></p>
-    <p><strong>Email:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a><br><strong>Phone:</strong> <span class="muted">coming soon</span></p>
+    <p><strong>Phone:</strong> <a href="${TEL}">${PHONE}</a><br><strong>WhatsApp:</strong> <a href="${WHATSAPP}" rel="noopener">Message us on WhatsApp</a><br><strong>Email:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a></p>
     ${hoursTable()}
     <div class="map" style="margin-top:24px"><iframe title="Map showing Top Spin on Lodge Road, Southampton" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=50.9193473,-1.3999192&z=16&output=embed"></iframe></div>
   </div>
@@ -849,11 +857,12 @@ const evCalEvent = (e) => {
     `${ADDRESS}`,
     `Directions: ${MAPS}`,
     `Book a table: ${base}/book.html`,
+    `Phone or WhatsApp: ${PHONE} (${WHATSAPP})`,
     `Email: ${EMAIL}`,
     ``,
     `Details can change, so check the Facebook post before you travel. All events: ${base}/events.html`,
   ].join("\n");
-  const html = `<p><b>${esc(title)}</b>${e.tag ? `<br>${esc(plain(e.tag))}` : ""}</p><p><b>When:</b> ${esc(when)}${timed ? `<br><i>Finish time not posted - this calendar entry allows 4 hours.</i>` : ""}${e.entry ? `<br><b>Entry:</b> ${esc(plain(e.entry))}` : ""}</p>${e.details.map((d) => `<p>${esc(plain(d))}</p>`).join("")}<p><a href="${e.source}">${fbWord}</a></p><p><b>Top Spin Pool and Sports Bar</b><br>${esc(ADDRESS)}<br><a href="${MAPS}">Get directions</a><br><a href="${base}/book.html">Book a table</a><br><a href="mailto:${EMAIL}">${EMAIL}</a></p><p>Details can change, so check the Facebook post before you travel. <a href="${base}/events.html">All events</a></p>`;
+  const html = `<p><b>${esc(title)}</b>${e.tag ? `<br>${esc(plain(e.tag))}` : ""}</p><p><b>When:</b> ${esc(when)}${timed ? `<br><i>Finish time not posted - this calendar entry allows 4 hours.</i>` : ""}${e.entry ? `<br><b>Entry:</b> ${esc(plain(e.entry))}` : ""}</p>${e.details.map((d) => `<p>${esc(plain(d))}</p>`).join("")}<p><a href="${e.source}">${fbWord}</a></p><p><b>Top Spin Pool and Sports Bar</b><br>${esc(ADDRESS)}<br><a href="${MAPS}">Get directions</a><br><a href="${base}/book.html">Book a table</a><br><a href="${TEL}">${PHONE}</a> (call or <a href="${WHATSAPP}">WhatsApp</a>)<br><a href="mailto:${EMAIL}">${EMAIL}</a></p><p>Details can change, so check the Facebook post before you travel. <a href="${base}/events.html">All events</a></p>`;
   const uid = createHash("sha1").update(`event|${e.date}|${title}`).digest("hex").slice(0, 20);
   const nextDay = new Date(`${e.date}T12:00:00Z`); nextDay.setUTCDate(nextDay.getUTCDate() + 1);
   const dates = timed
@@ -927,7 +936,7 @@ writeFileSync(new URL("llms.txt", OUT), `# Top Spin Pool and Sports Bar
 ## Key facts
 - Address: 1st Floor, 88-90 Lodge Rd, Southampton SO14 6RF
 - Email: ${EMAIL}
-- Phone: coming soon
+- Phone: ${PHONE} (+44 7541 155449), also on WhatsApp: ${WHATSAPP}
 - Opening hours: Monday-Saturday 11:00-00:00; Sunday 11:00-22:00
 - Table prices: standard table £10/hour (£18 for 2 hours); match table £12/hour; 1 hour of pool + 4-pint pitcher £25
 - Offers: Monday happy hour 50% off all drinks 4pm-5pm; Wednesday student special 20% off food, drinks and pool (valid student ID required)

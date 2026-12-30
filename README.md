@@ -81,11 +81,11 @@ Home (logo link, not in the menu), Pool & Prices, Cue Care, Darts, Leagues & Tou
 - Home "Built for serious English pool" section uses `img/pool-closeup.jpg` (not the same photo as the hero).
 - Gallery split into three albums with their own pages, matching the old site; album filter buttons wrap into a 2×2 grid on phones.
 - Table booking (3 Nov): "Book" buttons go to `book.html`, which runs `site/js/booking.js` against the Cue Sense booking API (`BOOKING_API` in build.mjs, the production Cue Sense app https://app.cuesense.co.uk). Anyone can book from the website (name, email, phone); members can also book in the app. Tables: Table 13, Match Tables 1–3, Chinese 8 Ball, with prices; 5-minute changeover; customers move/cancel via the link in their confirmation email (book.html?booking=…&token=…), no cut-off. The API only answers requests from website addresses listed in the venue's booking settings in the Cue Sense Venue portal. Server code: repo MBaileyWebsiteDesign/Cue-Sense-League-Management, server/src/routes/tableBookings.js. Decisions: https://claude.ai/artifact/EyWndoVBACKsXc7vCHrqur
+- Phone and WhatsApp (30 Dec 2026): 07541 155449 (`PHONE`, `TEL`, `WHATSAPP` in build.mjs). Shown in the footer, home info strip, Contact page, FAQ, Groups and Book pages, structured data (`telephone`), llms.txt and every calendar file.
 - No online payments yet; prices say "pay at the bar".
 
 ## Still open
 
-- Real phone number (currently "coming soon").
 - Burger/hot dog/chips prices, drinks list and membership perks (not on the old site).
 - More events from the two Facebook flyer groups — needs a logged-in Facebook session to read (only one public post visible: Sun 25 Oct D & E straight knockout, reg 11:00, games 12:00, races to 7).
 - Real food/bar photos to replace the illustrative menu images.
