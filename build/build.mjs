@@ -55,6 +55,9 @@ const PRETTY = { "menus.html": "menus" };
 const pathOf = (file) => (file === "index.html" ? "" : PRETTY[file] || file);
 const prettyLinks = (html) => html.replace(/href="(menus\.html)(#[^"]*)?"/g, (m, f, h) => `href="${PRETTY[f]}${h || ""}"`);
 
+// Version tag for CSS/JS links (content hash), so a deploy is picked up without a hard refresh.
+const V = (f) => { try { return createHash("sha1").update(readFileSync(new URL(`../site/${f}`, import.meta.url))).digest("hex").slice(0, 8); } catch { return "1"; } };
+
 const NAV = [
   ["pool.html", "Pool & Prices"], ["cue-care.html", "Cue Care"], ["darts.html", "Darts"], ["leagues.html", "Leagues & Tournaments"],
   ["menus.html", "Food & Drink"], ["events.html", "What's On"], ["live-sport.html", "Live Sport"], ["gallery.html", "Gallery"], ["contact.html", "Contact"],
@@ -140,7 +143,7 @@ ${canonical ? `<meta property="og:url" content="${canonical}">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=${V("css/style.css")}">
 ${lds}
 </head>
 <body>
@@ -184,9 +187,9 @@ ${body}
   </div>
 </footer>
 <nav class="mobile-bar" aria-label="Quick actions"><a href="${MAPS}" rel="noopener">Directions</a><a href="contact.html#contact-form">Enquire</a><a class="primary" href="${BOOK_URL}">Book</a></nav>
-<script type="module" src="js/main.js"></script>
-${body.includes("data-form=") ? `<script type="module" src="js/forms.js"></script>` : ""}
-${body.includes("data-booking") ? `<script type="module" src="js/booking.js"></script>` : ""}${body.includes("data-member-booking") ? `<script type="module" src="js/member-booking.js"></script>` : ""}${body.includes("data-menu ") ? `<script type="module" src="js/menu.js"></script>` : ""}
+<script type="module" src="js/main.js?v=${V("js/main.js")}"></script>
+${body.includes("data-form=") ? `<script type="module" src="js/forms.js?v=${V("js/forms.js")}"></script>` : ""}
+${body.includes("data-booking") ? `<script type="module" src="js/booking.js?v=${V("js/booking.js")}"></script>` : ""}${body.includes("data-member-booking") ? `<script type="module" src="js/member-booking.js?v=${V("js/member-booking.js")}"></script>` : ""}${body.includes("data-menu ") ? `<script type="module" src="js/menu.js?v=${V("js/menu.js")}"></script>` : ""}
 </body>
 </html>`;
 }
@@ -926,16 +929,16 @@ const weekComps = () => {
   const end = addDays(TODAY, 44);
   const shown = addDays(TODAY, 30);
   const list = EVENTS.filter((e) => e.date <= end && isComp(e));
-  const row = (e) => `<li class="comp-row" data-date="${e.date}"${e.date > shown ? " hidden" : ""}>
-      <span class="comp-when"><strong>${evPart(e.date, { weekday: "short" })} ${evPart(e.date, { day: "numeric" })} ${evPart(e.date, { month: "short" })}</strong>${evTime(e) ? ` · ${evTime(e)}` : ""}</span>
-      <a class="comp-title" href="events.html">${e.title}</a>
-      ${e.entry ? `<span class="comp-entry">Entry ${e.entry}</span>` : ""}
+  const row = (e) => `<div class="card comp-card" data-date="${e.date}"${e.date > shown ? " hidden" : ""}>
+      <p class="comp-when"><strong>${evPart(e.date, { weekday: "short" })} ${evPart(e.date, { day: "numeric" })} ${evPart(e.date, { month: "short" })}</strong>${evTime(e) ? ` · ${evTime(e)}` : ""}</p>
+      <h3><a href="events.html">${e.title}</a></h3>
+      ${e.entry ? `<p>Entry <span class="comp-entry">${e.entry}</span></p>` : ""}
       <a class="comp-cal" href="cal/${evCalFile(e)}" download="${evCalFile(e)}" type="text/calendar" aria-label="Add ${plain(e.title).replace(/"/g, "&quot;")} on ${fmtDate(e.date)} to your calendar">Add to calendar</a>
-    </li>`;
+    </div>`;
   const none = !list.some((e) => e.date <= shown);
   return `<div class="week-comps" data-comps>
-    <h3>Competitions in the next month</h3>
-    <ul class="comp-list">${list.map(row).join("")}</ul>
+    <h2>Competitions this month</h2>
+    <div class="grid comp-grid">${list.map(row).join("")}</div>
     <p class="muted" data-no-comps${none ? "" : " hidden"}>No competitions listed for the next month yet. <a href="events.html">See everything coming up</a>.</p>
   </div>`;
 };

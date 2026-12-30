@@ -63,7 +63,7 @@ if (comps) {
   const end = new Date(`${today}T12:00:00Z`); end.setUTCDate(end.getUTCDate() + 30);
   const last = end.toISOString().slice(0, 10);
   let shown = 0;
-  comps.querySelectorAll(".comp-row").forEach((r) => { const on = r.dataset.date >= today && r.dataset.date <= last; r.hidden = !on; if (on) shown++; });
+  comps.querySelectorAll(".comp-card").forEach((r) => { const on = r.dataset.date >= today && r.dataset.date <= last; r.hidden = !on; if (on) shown++; });
   comps.querySelector("[data-no-comps]").hidden = shown > 0;
 }
 // TV guide: hide finished games (start + 2.5h) and empty days, label today/tomorrow, filters
