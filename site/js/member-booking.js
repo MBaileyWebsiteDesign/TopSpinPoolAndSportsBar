@@ -198,7 +198,9 @@ function init(root) {
       return;
     }
     const slot = st.avail && st.time ? st.avail.slots.find((s) => s.time === st.time) : null;
-    if (slot) st.blocks = Math.max(1, Math.min(st.blocks, slot.maxBlocks));
+    // Lengths go up in the venue's step: 30 minutes, or 1 hour when it books by the hour.
+    const per = st.info && st.info.lengthStepMinutes === 60 ? 2 : 1;
+    if (slot) { const c = Math.min(st.blocks, slot.maxBlocks); st.blocks = Math.max(per, c - (c % per)); }
     const ready = slot && slot.maxBlocks > 0;
     const tbl = list.find((t) => t.key === st.table);
     card(`${memberBar()}
@@ -211,7 +213,7 @@ function init(root) {
       <div class="bk-chips">${st.avail.slots.map((s) => `<button type="button" class="bk-chip${s.time === st.time ? " on" : ""}" data-time="${s.time}" ${s.maxBlocks === 0 ? "disabled" : ""} aria-pressed="${s.time === st.time}">${s.time}</button>`).join("")}</div>
       <p class="muted bk-small">Greyed-out times are taken or have passed. Bookable ${esc(st.avail.open)}–${esc(st.avail.close)}${i.bufferMinutes ? `, with a ${i.bufferMinutes} minute changeover between bookings` : ""}.</p>`}` : ""}
       ${ready ? `<h2 class="bk-step">4. How long</h2>
-      <div class="bk-stepper"><button type="button" data-len="-1" aria-label="Shorter" ${st.blocks <= 1 ? "disabled" : ""}>−</button><strong>${esc(len(st.blocks * 30))}</strong><button type="button" data-len="1" aria-label="Longer" ${st.blocks >= slot.maxBlocks ? "disabled" : ""}>+</button></div>
+      <div class="bk-stepper"><button type="button" data-len="-${per}" aria-label="Shorter" ${st.blocks <= per ? "disabled" : ""}>−</button><strong>${esc(len(st.blocks * 30))}</strong><button type="button" data-len="${per}" aria-label="Longer" ${st.blocks + per > slot.maxBlocks ? "disabled" : ""}>+</button></div>
       <div class="bk-sum"><strong>${esc(tbl ? tbl.label : "")}</strong> · ${esc(dayLong(st.day))} · ${st.time}–${addMin(st.time, st.blocks * 30)}${tbl && tbl.price ? `<br><span class="muted">${esc(tbl.price)}</span>` : ""}</div>
       <p class="bk-error" data-err hidden></p>
       <div class="btns"><button type="button" class="btn btn-primary" data-act="book">Book bar table</button></div>
