@@ -14,7 +14,7 @@
 - Leagues: Top Spin Singles League, five divisions (Premier League to Division 5), run on Cue Sense (https://app.cuesense.co.uk)
 - Tournaments: announced in the Top Spin Facebook group (https://www.facebook.com/groups/1084847893069131/)
 - Cue care: full re-tip £25 (£15 with own tip), tip shaping, ball cleaning £2 per session
-- Menu (live from the bar, 2026-12-05; current prices at https://topspin-website.fly.dev/menus): BAcon Bap and Tea or Coffe £5.00, Cheese Burger £5.50, Cheese Burger and Chips £7.50, Cheesey Chips £5.50, Chicken and Chips £7.00, Chicken Burger £5.50, Chicken Burger and Chips £7.50, Hot Dog £5.50, Margherita Pizza £12.00, Meat Feast Pizza £12.00, Pepperoni Pizza £12.00, Sausage Bap and Tea or Coffee £5.00, Vegetarian Pizza £12.00
+- Menu (live from the bar, 2026-12-30; current prices at https://topspin-website.fly.dev/menus): Bacon Bap and Tea or Coffe £5.00, Cheese Burger £5.50, Cheese Burger and Chips £7.50, Cheesey Chips £5.50, Chicken and Chips £7.00, Chicken Burger £5.50, Chicken Burger and Chips £7.50, Hot Dog £5.50, Margherita Pizza £12.00, Meat Feast Pizza £12.00, Pepperoni Pizza £12.00, Sausage Bap and Tea or Coffee £5.00, Vegetarian Pizza £12.00, Emirates Beer £5.50, Fosters £4.50, Guinness £5.00, Neck Oil £6.10, Draft Heineken 0.0 £5.50
 - Facilities: car park, dogs allowed, family friendly, smoking area, real ale, live music
 
 ## Pages
@@ -22,7 +22,7 @@
 - [Pool Tables & Prices in Southampton](https://topspin-website.fly.dev/pool.html): Pool table prices at Top Spin Southampton: standard tables £10/hour, match tables £12/hour, 2 hours for £18, monthly membership £45. English and Chinese pool tables.
 - [Free Darts in Southampton](https://topspin-website.fly.dev/darts.html): Play darts for free at Top Spin, Southampton. Six quality dartboards, house darts to borrow, and two darts teams with league and practice nights on Mondays and Thursdays.
 - [Pool Leagues & Tournaments in Southampton](https://topspin-website.fly.dev/leagues.html): Join the Top Spin Singles League (five divisions, Premier to Division 5), weekly open pool tournaments, seasonal leagues, handicap nights and team events in Southampton.
-- [Food & Drink](https://topspin-website.fly.dev/menus): The Top Spin bar menu with live prices: BAcon Bap and Tea or Coffe, Cheese Burger, Cheese Burger and Chips, Cheesey Chips, plus real ale and drinks deals. Food served during opening hours.
+- [Food & Drink](https://topspin-website.fly.dev/menus): The Top Spin bar menu with live prices: Bacon Bap and Tea or Coffe, Cheese Burger, Cheese Burger and Chips, Cheesey Chips, plus real ale and drinks deals. Food served during opening hours.
 - [Live Sport in Southampton: Sky Sports & TNT Sports TV Guide](https://topspin-website.fly.dev/live-sport.html): Where to watch football in Southampton: Sky Sports and TNT Sports on two big screens at Top Spin, Lodge Road. Two-week TV guide of live games, plus food, drinks and pool.
 - [Group Bookings, Team Nights & Private Events](https://topspin-website.fly.dev/groups.html): Plan a group night out, team night or mini-tournament at Top Spin in Southampton. Block-book pool tables, add food and pitchers, and set custom formats and prizes.
 - [Cue Re-tipping & Pool Ball Cleaning in Southampton](https://topspin-website.fly.dev/cue-care.html): Professional cue re-tipping (£25, or £15 with your own tip), tip shaping and pool ball cleaning (£2 a session) at Top Spin Pool and Sports Bar, Southampton.
@@ -37,42 +37,49 @@
 - [What's On](https://topspin-website.fly.dev/events.html): Upcoming pool knockouts, leagues, darts competitions and events at Top Spin Pool and Sports Bar, Lodge Road, Southampton.
 
 ## Live sport on TV at Top Spin (Sky Sports and TNT Sports, next two weeks)
-Two large TVs, one in the bar area and one in the pool area. Customers can ask for a particular game, sport or fixture. Full guide: https://topspin-website.fly.dev/live-sport.html#tv-guide (updated 2026-12-02)
-- Sat, 5 Dec 2026 12:30: Chelsea v Liverpool (Premier League), TNT Sports 1
-- Sat, 5 Dec 2026 12:30: Bolton Wanderers v Blackburn Rovers (Championship), Sky Sports Main Event
-- Sat, 5 Dec 2026 17:30: Nottingham Forest v Brighton & Hove Albion (Premier League), Sky Sports Main Event
-- Sat, 5 Dec 2026 20:00: Brentford v Manchester City (Premier League), Sky Sports Main Event
-- Sat, 5 Dec 2026 20:00: Barrow v Kidderminster Harriers (FA Cup second round), TNT Sports 1
-- Sun, 6 Dec 2026 12:00: Burnley v Preston North End (Championship), Sky Sports Main Event
-- Sun, 6 Dec 2026 14:00: Newcastle United v Sunderland (Premier League), Sky Sports Main Event
-- Sun, 6 Dec 2026 14:00: Everton v Fulham (Premier League), Sky Sports Premier League
-- Sun, 6 Dec 2026 14:30: AFC Fylde v Luton Town (FA Cup second round), TNT Sports 1
-- Sun, 6 Dec 2026 16:30: Tottenham Hotspur v Arsenal (Premier League), Sky Sports Main Event
-- Sun, 6 Dec 2026 17:30: Plymouth Parkway v Barnet (FA Cup second round), TNT Sports 1
-- Mon, 7 Dec 2026 19:30: Guiseley v Notts County (FA Cup second round), TNT Sports 1
-- Mon, 7 Dec 2026 20:00: Hibernian v Rangers (Scottish Premiership), Sky Sports Main Event
-- Tue, 8 Dec 2026 20:00: Aston Villa v Paris Saint-Germain (Champions League), TNT Sports 1
-- Tue, 8 Dec 2026 20:00: Manchester United v RB Leipzig (Champions League), TNT Sports 2
-- Tue, 8 Dec 2026 20:00: West Ham United v Middlesbrough (Championship), Sky Sports Main Event
-- Wed, 9 Dec 2026 20:00: Southampton v Burnley (Championship), Sky Sports Main Event
-- Wed, 9 Dec 2026 20:00: Arsenal v Real Madrid (Champions League), TNT Sports 1
-- Wed, 9 Dec 2026 20:00: Liverpool v FC Porto (Champions League), TNT Sports 2
-- Thu, 10 Dec 2026 17:45: Jagiellonia Białystok v Crystal Palace (Europa League), TNT Sports 1
-- Thu, 10 Dec 2026 20:00: AFC Bournemouth v Viktoria Plzeň (Europa League), TNT Sports 1
-- Thu, 10 Dec 2026 20:00: AC Milan v Sunderland (Europa League), TNT Sports 2
-- Thu, 10 Dec 2026 20:00: Brighton & Hove Albion v Monaco (Conference League), TNT Sports 3
-- Thu, 10 Dec 2026 20:00: Leicester City v Sheffield Wednesday (League One), Sky Sports Main Event
-- Fri, 11 Dec 2026 20:00: Bolton Wanderers v Wrexham (Championship), Sky Sports Football
-- Sat, 12 Dec 2026 12:30: Stoke City v West Bromwich Albion (Championship), Sky Sports Main Event
-- Sat, 12 Dec 2026 17:30: Manchester City v Chelsea (Premier League), Sky Sports Main Event
-- Sun, 13 Dec 2026 14:00: Arsenal v AFC Bournemouth (Premier League), Sky Sports (channel TBC)
-- Sun, 13 Dec 2026 14:00: Brighton & Hove Albion v Everton (Premier League), Sky Sports (channel TBC)
-- Sun, 13 Dec 2026 14:00: Sunderland v Nottingham Forest (Premier League), Sky Sports (channel TBC)
-- Sun, 13 Dec 2026 16:30: Coventry City v Aston Villa (Premier League), Sky Sports Main Event
-- Sun, 13 Dec 2026 19:00: Crystal Palace v Manchester United (Premier League), TNT Sports 1
-- Mon, 14 Dec 2026 20:00: Hull City v Tottenham Hotspur (Premier League), Sky Sports Main Event
-- Tue, 15 Dec 2026 20:00: Manchester City v Bradford City (Carabao Cup quarter-final), Sky Sports Main Event
-- Wed, 16 Dec 2026 20:00: Liverpool v AFC Bournemouth (Carabao Cup quarter-final), Sky Sports Main Event
+Two large TVs, one in the bar area and one in the pool area. Customers can ask for a particular game, sport or fixture. Full guide: https://topspin-website.fly.dev/live-sport.html#tv-guide (updated 2026-12-28)
+- Wed, 30 Dec 2026 19:00: World Darts Championship: Fourth Round, evening session (PDC World Darts Championship), Sky Sports Darts
+- Wed, 30 Dec 2026 19:30: Manchester United v Sunderland (Premier League), Sky Sports Main Event
+- Wed, 30 Dec 2026 19:30: Fulham v Arsenal (Premier League), Sky Sports Football
+- Wed, 30 Dec 2026 19:30: Coventry City v Brentford (Premier League), Sky Sports Tennis
+- Wed, 30 Dec 2026 19:30: Crystal Palace v Bournemouth (Premier League), Sky Sports Golf
+- Wed, 30 Dec 2026 20:15: Aston Villa v Liverpool (Premier League), Sky Sports Premier League
+- Wed, 30 Dec 2026 20:15: Ipswich Town v Chelsea (Premier League), Sky Sports Cricket
+- Fri, 1 Jan 2027 12:30: Millwall v Wolverhampton Wanderers (Championship), Sky Sports Football
+- Fri, 1 Jan 2027 15:00: Accrington Stanley v Shrewsbury Town (League Two), Sky Sports Football
+- Fri, 1 Jan 2027 17:30: Burnley v Sheffield United (Championship), Sky Sports Main Event
+- Fri, 1 Jan 2027 19:00: World Darts Championship: Quarter-finals, evening session (PDC World Darts Championship), Sky Sports Darts
+- Fri, 1 Jan 2027 19:45: Gloucester v Bristol Bears (Gallagher PREM), TNT Sports 1
+- Fri, 1 Jan 2027 20:00: Leeds United v Everton (Premier League), Sky Sports Main Event
+- Sat, 2 Jan 2027 12:30: Brighton & Hove Albion v Manchester United (Premier League), TNT Sports 1
+- Sat, 2 Jan 2027 15:05: Saracens v Bath (Gallagher PREM), TNT Sports 1
+- Sat, 2 Jan 2027 17:30: Bournemouth v Aston Villa (Premier League), Sky Sports Main Event
+- Sat, 2 Jan 2027 17:30: Leicester Tigers v Exeter Chiefs (Gallagher PREM), TNT Sports 1
+- Sat, 2 Jan 2027 17:30: Newcastle v Harlequins (Gallagher PREM), TNT Sports 5
+- Sat, 2 Jan 2027 19:30: World Darts Championship: Semi-finals (PDC World Darts Championship), Sky Sports Darts
+- Sun, 3 Jan 2027 12:00: Rangers v Celtic (Scottish Premiership), Sky Sports Football
+- Sun, 3 Jan 2027 14:00: Chelsea v Newcastle United (Premier League), Sky Sports Main Event
+- Sun, 3 Jan 2027 15:00: Northampton Saints v Sale Sharks (Gallagher PREM), TNT Sports 1
+- Sun, 3 Jan 2027 16:30: Manchester City v Tottenham Hotspur (Premier League), Sky Sports Main Event
+- Sun, 3 Jan 2027 20:00: World Darts Championship: Final (PDC World Darts Championship), Sky Sports Darts
+- Tue, 5 Jan 2027 19:30: Arsenal v Brentford (Premier League), Sky Sports Main Event
+- Tue, 5 Jan 2027 19:30: Everton v Aston Villa (Premier League), Sky Sports Football
+- Tue, 5 Jan 2027 19:30: Nottingham Forest v Hull City (Premier League), Sky Sports Cricket
+- Tue, 5 Jan 2027 20:15: Sunderland v Liverpool (Premier League), Sky Sports Premier League
+- Wed, 6 Jan 2027 19:30: Crystal Palace v Chelsea (Premier League), Sky Sports Main Event
+- Wed, 6 Jan 2027 19:30: Fulham v Tottenham Hotspur (Premier League), Sky Sports Football
+- Wed, 6 Jan 2027 20:15: Leeds United v Manchester City (Premier League), Sky Sports Premier League
+- Thu, 7 Jan 2027 20:00: Manchester United v Newcastle United (Premier League), Sky Sports Main Event
+- Fri, 8 Jan 2027 19:45: Bradford City v Arsenal (FA Cup), TNT Sports 1
+- Sat, 9 Jan 2027 12:15: Sunderland v Middlesbrough (FA Cup), TNT Sports 1
+- Sat, 9 Jan 2027 12:15: Newport County v Swansea City (FA Cup), TNT Sports 2
+- Sat, 9 Jan 2027 17:15: Nottingham Forest v Liverpool (FA Cup), TNT Sports 2
+- Sat, 9 Jan 2027 17:30: Dundee United v Rangers (Scottish Premiership), Sky Sports Football
+- Sat, 9 Jan 2027 20:00: Exeter City v Manchester City (FA Cup), TNT Sports 1
+- Sun, 10 Jan 2027 12:00: Coventry City v Barrow (FA Cup), TNT Sports 1
+- Sun, 10 Jan 2027 13:30: Mansfield Town v Tottenham Hotspur (FA Cup), TNT Sports 2
+- Sun, 10 Jan 2027 16:30: Chelsea v Manchester United (FA Cup), TNT Sports 1
+- Mon, 11 Jan 2027 19:30: Blackburn Rovers v Newcastle United (FA Cup), TNT Sports 1
 
 ## Social
 - facebook: https://www.facebook.com/TopspinPoolandsports

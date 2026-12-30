@@ -813,9 +813,62 @@ const eventCard = (e) => `<article class="event-card${e.tag === "Grand final" ? 
     <ul class="event-facts">${evTime(e) ? `<li><span>Start</span>${evTime(e)}</li>` : ""}${e.entry ? `<li><span>Entry</span>${e.entry}</li>` : ""}</ul>
     <p class="event-lead">${e.details[0]}</p>
     ${e.details.length > 1 ? `<ul class="event-more">${e.details.slice(1).map((d) => `<li>${d}</li>`).join("")}</ul>` : ""}
-    <a class="btn btn-primary event-cta" href="${e.source}" rel="noopener">${e.entry ? "Enter on Facebook" : "Details on Facebook"}</a>
+    <div class="event-actions">
+      <a class="btn btn-primary event-cta" href="${e.source}" rel="noopener">${e.entry ? "Enter on Facebook" : "Details on Facebook"}</a>
+      <a class="btn btn-ghost event-cal" href="cal/${evCalFile(e)}" download="${evCalFile(e)}" type="text/calendar" aria-label="Add ${plain(e.title).replace(/"/g, "&quot;")} on ${fmtDate(e.date)} to your calendar">Add to calendar</a>
+    </div>
   </div>
 </article>`;
+// ---------- Calendar files (.ics) for each What's On event: site/cal/event-<date>-<title>.ics ----------
+// Events with a start time get a timed entry (finish time isn't posted, so it's set 4 hours later
+// and the description says so); events with only a date are all-day entries.
+const plain = (t) => String(t).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&pound;/g, "£").replace(/&nbsp;/g, " ");
+const evSlug = (t) => plain(t).toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 60);
+const evCalFile = (e) => `event-${e.date}-${evSlug(e.title)}.ics`;
+const EVENT_MINUTES = 240;
+const evCalEvent = (e) => {
+  const base = SITE || LIVE;
+  const title = plain(e.title);
+  const timed = !!e.start;
+  const startUtc = timed ? new Date(e.start) : null;
+  const when = `${fmtDate(e.date)}${timed ? `, ${evTime(e)} (UK time)` : ""}`;
+  const fbWord = e.entry ? "Enter on Facebook" : "Details on Facebook";
+  const text = [
+    title,
+    ...(e.tag ? [plain(e.tag)] : []),
+    ``,
+    `When: ${when}`,
+    ...(timed ? [`Finish time not posted - this calendar entry allows 4 hours.`] : []),
+    ...(e.entry ? [`Entry: ${plain(e.entry)}`] : []),
+    ``,
+    ...e.details.map(plain),
+    ``,
+    `${fbWord}: ${e.source}`,
+    ``,
+    `Top Spin Pool and Sports Bar`,
+    `${ADDRESS}`,
+    `Directions: ${MAPS}`,
+    `Book a table: ${base}/book.html`,
+    `Email: ${EMAIL}`,
+    ``,
+    `Details can change, so check the Facebook post before you travel. All events: ${base}/events.html`,
+  ].join("\n");
+  const html = `<p><b>${esc(title)}</b>${e.tag ? `<br>${esc(plain(e.tag))}` : ""}</p><p><b>When:</b> ${esc(when)}${timed ? `<br><i>Finish time not posted - this calendar entry allows 4 hours.</i>` : ""}${e.entry ? `<br><b>Entry:</b> ${esc(plain(e.entry))}` : ""}</p>${e.details.map((d) => `<p>${esc(plain(d))}</p>`).join("")}<p><a href="${e.source}">${fbWord}</a></p><p><b>Top Spin Pool and Sports Bar</b><br>${esc(ADDRESS)}<br><a href="${MAPS}">Get directions</a><br><a href="${base}/book.html">Book a table</a><br><a href="mailto:${EMAIL}">${EMAIL}</a></p><p>Details can change, so check the Facebook post before you travel. <a href="${base}/events.html">All events</a></p>`;
+  const uid = createHash("sha1").update(`event|${e.date}|${title}`).digest("hex").slice(0, 20);
+  const nextDay = new Date(`${e.date}T12:00:00Z`); nextDay.setUTCDate(nextDay.getUTCDate() + 1);
+  const dates = timed
+    ? [`DTSTART:${icsDate(startUtc)}`, `DTEND:${icsDate(new Date(startUtc.getTime() + EVENT_MINUTES * 60000))}`]
+    : [`DTSTART;VALUE=DATE:${e.date.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${nextDay.toISOString().slice(0, 10).replace(/-/g, "")}`];
+  const alarm = timed
+    ? ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc(`${title} starts in 1 hour at Top Spin`)}`, "TRIGGER:-PT1H", "END:VALARM"]
+    : ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc(`${title} is today at Top Spin`)}`, "TRIGGER:PT9H", "END:VALARM"];
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Top Spin Pool and Sports Bar//What's On//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT", `UID:${uid}@topspinpoolandsportsbar.co.uk`, `DTSTAMP:${icsDate(new Date())}`, ...dates,
+    `SUMMARY:${icsEsc(`Top Spin - ${title}`)}`, `DESCRIPTION:${icsEsc(text)}`, `X-ALT-DESC;FMTTYPE=text/html:${icsEsc(html)}`,
+    `LOCATION:${icsEsc(`Top Spin Pool and Sports Bar, ${ADDRESS}`)}`, "GEO:50.9193473;-1.3999192", `URL:${base}/events.html`,
+    `CATEGORIES:${icsEsc(plain(e.tag || "Event"))}`, "STATUS:CONFIRMED", timed ? "TRANSP:OPAQUE" : "TRANSP:TRANSPARENT",
+    ...alarm, "END:VEVENT", "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
+};
 pages.push({
   file: "events.html", heroImg: P.tourn,
   title: "What's On | Pool & Darts Competitions at Top Spin Southampton",
@@ -858,10 +911,11 @@ for (const p of pages) writeFileSync(new URL(p.file, OUT), prettyLinks(localise(
 writeFileSync(new URL("./media-manifest.txt", import.meta.url), [...media].sort().map(([name, url]) => `${name} ${url}`).join("\n") + "\n");
 console.log(`${media.size} photos served from the Fly volume (/media)`);
 
-// calendar files for the TV guide
+// calendar files for the TV guide and the What's On events
 rmSync(new URL("cal/", OUT), { recursive: true, force: true });
 mkdirSync(new URL("cal/", OUT), { recursive: true });
 for (const i of tvItems) writeFileSync(new URL(`cal/${calFile(i)}`, OUT), calEvent(i));
+for (const e of EVENTS) writeFileSync(new URL(`cal/${evCalFile(e)}`, OUT), evCalEvent(e));
 // robots, sitemap, llms.txt
 const base = SITE || LIVE;
 writeFileSync(new URL("robots.txt", OUT), `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
