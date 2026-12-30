@@ -365,7 +365,7 @@ pages.push({
     <div class="card"><span class="icon">${ICON.group}</span><h3>Handicap &amp; beginners nights</h3><p>Newer to competitive play? Handicaps level the field so everyone has a real shot at winning.</p></div>
     <div class="card"><span class="icon">${ICON.dart}</span><h3>Specials &amp; team nights</h3><p>Doubles, team events and one-off specials with themed nights, added prize money and sponsor giveaways.</p></div>
   </div>
-  <div class="btns" style="margin-top:28px"><a class="btn btn-primary" href="${FB_GROUP}" rel="noopener">See upcoming tournaments</a></div>
+  <div class="btns" style="margin-top:28px"><a class="btn btn-primary" href="events.html">See upcoming tournaments</a></div>
 </div></section>
 <section class="block"><div class="wrap split flip">
   <div>
