@@ -56,6 +56,16 @@ if (evWrap) {
   evWrap.querySelectorAll("[data-date]").forEach((c) => { if (c.dataset.date < today) c.remove(); else left++; });
   if (!left) document.querySelector("[data-no-events]")?.removeAttribute("hidden");
 }
+// Leagues page: competitions this week = today to 6 days ahead (UK time)
+const comps = document.querySelector("[data-comps]");
+if (comps) {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+  const end = new Date(`${today}T12:00:00Z`); end.setUTCDate(end.getUTCDate() + 6);
+  const last = end.toISOString().slice(0, 10);
+  let shown = 0;
+  comps.querySelectorAll(".comp-row").forEach((r) => { const on = r.dataset.date >= today && r.dataset.date <= last; r.hidden = !on; if (on) shown++; });
+  comps.querySelector("[data-no-comps]").hidden = shown > 0;
+}
 // TV guide: hide finished games (start + 2.5h) and empty days, label today/tomorrow, filters
 const tvWrap = document.querySelector("[data-tv]");
 if (tvWrap) {
