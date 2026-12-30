@@ -113,6 +113,8 @@ p { margin: 0 0 1em; }
 
 /* Sections */
 section.block { padding: clamp(56px, 8vw, 104px) 0; }
+section.block.flush-bottom { padding-bottom: 0; }
+section.block.flush-bottom + section.block { padding-top: clamp(40px, 5vw, 56px); }
 section.block.flush-top { padding-top: 8px; }
 section.alt { background: var(--surface); border-block: 1px solid var(--line); }
 .section-head { max-width: 720px; margin-bottom: 36px; }
