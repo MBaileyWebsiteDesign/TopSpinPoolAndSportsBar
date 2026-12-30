@@ -935,7 +935,6 @@ const weekComps = () => {
   const none = !list.some((e) => e.date <= shown);
   return `<div class="week-comps" data-comps>
     <h3>Competitions this week</h3>
-    <p class="muted small">From our <a href="events.html">What's On</a> page, updated daily from our Facebook groups.</p>
     <ul class="comp-list">${list.map(row).join("")}</ul>
     <p class="muted" data-no-comps${none ? "" : " hidden"}>No competitions listed for the next 7 days yet. <a href="events.html">See everything coming up</a>.</p>
   </div>`;
