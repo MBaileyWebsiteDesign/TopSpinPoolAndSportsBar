@@ -372,7 +372,7 @@ pages.push({
     <div class="card"><span class="icon">${ICON.dart}</span><h3>Specials &amp; team nights</h3><p>Doubles, team events and one-off specials with themed nights, added prize money and sponsor giveaways.</p></div>
   </div>
   <!--WEEK_COMPS-->
-  <div class="btns" style="margin-top:28px"><a class="btn btn-primary" href="events.html">See upcoming tournaments</a></div>
+  <div class="btns" style="margin-top:28px"><a class="btn btn-primary" href="events.html">See more events</a></div>
 </div></section>
 <section class="block"><div class="wrap split flip">
   <div>
@@ -917,14 +917,14 @@ const localise = (html) => html.replace(/https:\/\/static\.wixstatic\.com\/media
   media.set(name, u);
   return `${SITE || LIVE}/media/${name}`;
 });
-// This week's competitions (Leagues page): built from build/events.json, so the daily What's On
-// Facebook pull keeps it up to date. Rows for the next 14 days are written; the browser shows
-// only today to 6 days ahead (main.js), so it stays right between builds.
+// Competitions in the next month (Leagues page): built from build/events.json, so the daily What's On
+// Facebook pull keeps it up to date. Rows for the next 45 days are written; the browser shows
+// only today to 30 days ahead (main.js), so it stays right between builds.
 const isComp = (e) => !!e.entry || /comp|handicap|knock|flyer|final|tournament|league|match|doubles|singles|open|ladies|darts/i.test(`${e.tag || ""} ${plain(e.title)}`);
 const addDays = (d, n) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const weekComps = () => {
-  const end = addDays(TODAY, 13);
-  const shown = addDays(TODAY, 6);
+  const end = addDays(TODAY, 44);
+  const shown = addDays(TODAY, 30);
   const list = EVENTS.filter((e) => e.date <= end && isComp(e));
   const row = (e) => `<li class="comp-row" data-date="${e.date}"${e.date > shown ? " hidden" : ""}>
       <span class="comp-when"><strong>${evPart(e.date, { weekday: "short" })} ${evPart(e.date, { day: "numeric" })} ${evPart(e.date, { month: "short" })}</strong>${evTime(e) ? ` · ${evTime(e)}` : ""}</span>
@@ -934,9 +934,9 @@ const weekComps = () => {
     </li>`;
   const none = !list.some((e) => e.date <= shown);
   return `<div class="week-comps" data-comps>
-    <h3>Competitions this week</h3>
+    <h3>Competitions in the next month</h3>
     <ul class="comp-list">${list.map(row).join("")}</ul>
-    <p class="muted" data-no-comps${none ? "" : " hidden"}>No competitions listed for the next 7 days yet. <a href="events.html">See everything coming up</a>.</p>
+    <p class="muted" data-no-comps${none ? "" : " hidden"}>No competitions listed for the next month yet. <a href="events.html">See everything coming up</a>.</p>
   </div>`;
 };
 for (const p of pages) writeFileSync(new URL(p.file, OUT), prettyLinks(localise(page(p).replace("<!--WEEK_COMPS-->", weekComps()))));
