@@ -929,7 +929,10 @@ const weekComps = () => {
   const end = addDays(TODAY, 44);
   const shown = addDays(TODAY, 30);
   const list = EVENTS.filter((e) => e.date <= end && isComp(e));
+  // Icon: dartboard for darts, people for doubles/team/ladies, trophy for everything else.
+  const compIcon = (e) => { const t = `${e.tag || ""} ${plain(e.title)}`; return /dart/i.test(t) ? ICON.dart : /doubles|team|pairs|ladies/i.test(t) ? ICON.group : ICON.trophy; };
   const row = (e) => `<div class="card comp-card" data-date="${e.date}"${e.date > shown ? " hidden" : ""}>
+      <span class="icon">${compIcon(e)}</span>
       <p class="comp-when"><strong>${evPart(e.date, { weekday: "short" })} ${evPart(e.date, { day: "numeric" })} ${evPart(e.date, { month: "short" })}</strong>${evTime(e) ? ` · ${evTime(e)}` : ""}</p>
       <h3><a href="events.html">${e.title}</a></h3>
       ${e.entry ? `<p>Entry <span class="comp-entry">${e.entry}</span></p>` : ""}
