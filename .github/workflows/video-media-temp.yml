@@ -1,0 +1,22 @@
+# Temporary (video production): copies the photos used on key pages from the live site into a 1-day download.
+name: Video media (temporary)
+on:
+  push:
+    branches: [video-media-temp]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: SITE_URL=https://topspin-website.fly.dev STAGING=1 node build/build.mjs
+      - run: |
+          mkdir -p out
+          for p in index pool book events leagues live-sport contact menus groups cue-care darts about gallery faq; do
+            grep -o 'https://topspin-website.fly.dev/media/[a-f0-9]*\.[a-z]*' site/$p.html | head -80
+          done | sort -u > list.txt
+          wc -l list.txt
+          cd out && xargs -P 8 -n 1 curl -fsSLO < ../list.txt; ls | wc -l; du -sh .
+      - uses: actions/upload-artifact@v4
+        with: { name: media, path: out, retention-days: 1 }
