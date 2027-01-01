@@ -3,8 +3,8 @@
 # TOPSPIN_WEBSITE_FLY_TOKEN (a deploy token: fly tokens create deploy -a topspin-website);
 # without it the deploy is skipped with a warning.
 # Repository variables (Settings > Variables): TOPSPIN_SITE_URL (default
-# https://topspin-website.fly.dev) and TOPSPIN_STAGING (default 1 = noindex;
-# set 0 when the real domain moves over).
+# https://www.topspinpoolandsportsbar.co.uk) and TOPSPIN_STAGING (default 0 = public;
+# set 1 to hide the site from search engines).
 # Also runs when Cue Sense sends a repository_dispatch "cuesense-menu-updated"
 # (the venue's website menu changed), so the menu baked into /menus, its
 # structured data and llms.txt are rebuilt from the live feed. Rapid changes
@@ -37,5 +37,5 @@ jobs:
         if: env.FLY_API_TOKEN != ''
         run: |
           flyctl deploy --remote-only --ha=false \
-            --build-arg SITE_URL="${SITE_URL:-https://topspin-website.fly.dev}" \
-            --build-arg STAGING="${STAGING:-1}"
+            --build-arg SITE_URL="${SITE_URL:-https://www.topspinpoolandsportsbar.co.uk}" \
+            --build-arg STAGING="${STAGING:-0}"

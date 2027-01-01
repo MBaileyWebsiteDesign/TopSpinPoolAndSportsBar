@@ -6,7 +6,7 @@ Read this before editing the new Top Spin site in any chat. **Do not rebuild the
 
 | What | Where |
 |---|---|
-| New site (Fly.io) | https://topspin-website.fly.dev (Fly app `topspin-website`, noindex until the real domain moves) |
+| Live site (Fly.io) | https://www.topspinpoolandsportsbar.co.uk (Fly app `topspin-website`, also at https://topspin-website.fly.dev). Real domain and search indexing on since 1 Jan 2027 |
 | Source (git) | https://github.com/MBaileyWebsiteDesign/TopSpinPoolAndSportsBar (a push to `main` deploys it) |
 | Bookings + forms backend | Cue Sense app https://app.cuesense.co.uk: `server/src/routes/tableBookings.js`, `server/src/routes/venueForms.js` |
 | Old headless Wix site (retired) | "Top Spin Pool & Sports Bar 2026", site ID `c1cccf19-2e40-4ad5-8146-eb4f051b39e6`, no longer used |
@@ -31,7 +31,7 @@ A static site (plain HTML/CSS/JS, no framework) served by nginx on Fly.io. **No 
   - New photos for the site: add them to `site/img/` (they ship with the site), not the volume. The volume only holds the photos copied from Wix.
 - `Dockerfile`, `fly.toml`, `deploy/nginx.conf`, `.github/workflows/deploy-topspin-website.yml`: hosting.
 
-Build locally: `SITE_URL=https://topspin-website.fly.dev STAGING=1 node build/build.mjs` (Node 22+). `STAGING=0` (or unset) drops the `noindex` tag.
+Build locally: `SITE_URL=https://www.topspinpoolandsportsbar.co.uk STAGING=0 node build/build.mjs` (Node 22+). `STAGING=1` adds a `noindex` tag (hides the site from search engines); never use it on the live site. The deploy workflows default to the real domain and `STAGING=0`.
 
 ## How to deploy a change
 

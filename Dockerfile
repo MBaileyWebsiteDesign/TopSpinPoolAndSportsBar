@@ -6,8 +6,8 @@ FROM node:22-alpine AS build
 WORKDIR /app
 COPY build ./build
 COPY site ./site
-ARG SITE_URL=https://topspin-website.fly.dev
-ARG STAGING=1
+ARG SITE_URL=https://www.topspinpoolandsportsbar.co.uk
+ARG STAGING=0
 ENV SITE_URL=$SITE_URL STAGING=$STAGING
 RUN node build/build.mjs \
  && if grep -rq "static.wixstatic.com" site; then echo "Pages still link to Wix" && exit 1; fi

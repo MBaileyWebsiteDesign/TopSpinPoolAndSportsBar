@@ -16,7 +16,7 @@ jobs:
       - name: Read /media-status.json
         id: s
         run: |
-          base="${{ vars.TOPSPIN_SITE_URL }}"; base="${base:-https://topspin-website.fly.dev}"
+          base="${{ vars.TOPSPIN_SITE_URL }}"; base="${base:-https://www.topspinpoolandsportsbar.co.uk}"
           curl -fsS "$base/media-status.json" -o status.json
           cat status.json
           pct=$(jq .disk_used_percent status.json); missing=$(jq .files_missing status.json)

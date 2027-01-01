@@ -35,11 +35,11 @@ jobs:
       - name: Deploy with the volume
         run: |
           flyctl deploy --remote-only --ha=false \
-            --build-arg SITE_URL="${SITE_URL:-https://topspin-website.fly.dev}" \
-            --build-arg STAGING="${STAGING:-1}"
+            --build-arg SITE_URL="${SITE_URL:-https://www.topspinpoolandsportsbar.co.uk}" \
+            --build-arg STAGING="${STAGING:-0}"
       - name: Wait for the photos to copy
         run: |
-          base="${SITE_URL:-https://topspin-website.fly.dev}"
+          base="${SITE_URL:-https://www.topspinpoolandsportsbar.co.uk}"
           for i in $(seq 1 60); do
             s=$(curl -fsS "$base/media-status.json" || true)
             echo "$s"
