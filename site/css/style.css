@@ -290,7 +290,7 @@ a.card:hover { border-color: var(--blue); transform: translateY(-2px); color: in
 .lb-count { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #fff; margin: 0; font-weight: 600; }
 @media (max-width: 640px) {
   .album-tabs { display: grid; grid-template-columns: 1fr 1fr; }
-  .album-tabs a { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+  .album-tabs a { display: flex; flex-wrap: wrap; place-content: center; align-items: center; }
   .album-tabs a:first-child { grid-column: 1 / -1; }
   .album-tabs a { white-space: normal; padding: 11px 10px; font-size: .95rem; line-height: 1.25; }
 }
