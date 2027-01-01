@@ -58,7 +58,7 @@ Fields are defined in `site/js/forms.js` and checked again in `server/src/routes
 
 ## Pages
 
-Home (logo link, not in the menu), Pool & Prices, Cue Care, Darts, Leagues & Tournaments, Food & Drink (/menus, file menus.html), What's On, Live Sport, Groups, Cue Care, About, FAQ, Gallery (+ 3 album pages: Ladies Tournament, Darts Tournament, Highlights), Contact, 404.
+Home (logo link, not in the menu), Pool & Prices, Cue Care, Darts, Leagues & Tournaments, Food & Drink (/menus, file menus.html), What's On, Live Sport, Groups, Cue Care, About, FAQ, Gallery (+ 4 album pages: British Heart Foundation Charity Darts Fundraiser, Ladies Tournament, Darts Tournament, Highlights), Contact, 404.
 
 ## Decisions made so far (keep these)
 
@@ -81,7 +81,7 @@ Home (logo link, not in the menu), Pool & Prices, Cue Care, Darts, Leagues & Tou
 - Membership (£45/month, £450/year, raised from £40/£400 on 30 Nov 2026) includes access to the Cue Sense app (https://app.cuesense.co.uk; site https://cuesense.co.uk) to manage, monitor and improve your game.
 - Page header images: Darts, Groups and What's On use the original header images (owner preferred them). Real event photos are used further down the pages.
 - Home "Built for serious English pool" section uses `img/pool-closeup.jpg` (not the same photo as the hero).
-- Gallery split into three albums with their own pages, matching the old site; album filter buttons wrap into a 2×2 grid on phones.
+- Gallery: each album has its own page. New albums (from Jan 2027) are one entry in `build/albums.json` (slug, name, cover, blurb, title; newest first) plus photos in `site/img/gallery/<slug>/` (max 1600px, sRGB, metadata stripped) and same-named thumbnails (max 480px) in its `t/` folder. The three albums from the old site still use `build/gallery-ids.txt`; album filter buttons wrap into a 2×2 grid on phones.
 - Table booking (3 Nov): "Book" buttons go to `book.html`, which runs `site/js/booking.js` against the Cue Sense booking API (`BOOKING_API` in build.mjs, the production Cue Sense app https://app.cuesense.co.uk). Anyone can book from the website (name, email, phone); members can also book in the app. Tables: Table 13, Match Tables 1–3, Chinese 8 Ball, with prices; 5-minute changeover; customers move/cancel via the link in their confirmation email (book.html?booking=…&token=…), no cut-off. The API only answers requests from website addresses listed in the venue's booking settings in the Cue Sense Venue portal. Server code: repo MBaileyWebsiteDesign/Cue-Sense-League-Management, server/src/routes/tableBookings.js. Decisions: https://claude.ai/artifact/EyWndoVBACKsXc7vCHrqur
 - Phone and WhatsApp (30 Dec 2026): 07541 155449 (`PHONE`, `TEL`, `WHATSAPP` in build.mjs). Shown in the footer, home info strip, Contact page, FAQ, Groups and Book pages, structured data (`telephone`), llms.txt and every calendar file.
 - No online payments yet; prices say "pay at the bar".

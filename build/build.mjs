@@ -717,9 +717,21 @@ pages.push({
 });
 
 // ---------- GALLERY ----------
-// Albums match the three galleries on the current site, in the same order.
+// Newer albums come from build/albums.json, newest first: photos in site/img/gallery/<slug>/
+// (up to 1600px) with same-named thumbnails (up to 480px) in its t/ folder. To add an album,
+// add the two sets of photos and one entry to albums.json; nothing here needs changing.
+const NEW_ALBUMS = JSON.parse(readFileSync(new URL("./albums.json", import.meta.url), "utf8")).map((a) => {
+  const dir = `img/gallery/${a.slug}/`;
+  const files = readdirSync(new URL(dir, OUT)).filter((f) => /\.jpe?g$/i.test(f)).sort();
+  const noThumb = files.filter((f) => !existsSync(new URL(`${dir}t/${f}`, OUT)));
+  if (!files.length || noThumb.length || !files.includes(a.cover)) throw new Error(`Album ${a.slug}: no photos, missing cover, or missing thumbnails (${noThumb.join(", ")})`);
+  // Cover first, then the rest in file name order.
+  return { ...a, ids: [a.cover, ...files.filter((f) => f !== a.cover)].map((f) => dir + f) };
+});
+// The three albums from the old site (photos on the Fly volume).
 const GAL = readFileSync(new URL("./gallery-ids.txt", import.meta.url), "utf8").split(/\s+/).filter(Boolean);
 const ALBUMS = [
+  ...NEW_ALBUMS,
   { slug: "ladies-tournament", name: "Ladies Tournament", ids: GAL.slice(0, 121),
     blurb: "Photos from the Ladies' Pool Competition at Top Spin, held on 26 September 2026.",
     title: "Ladies Pool Tournament Photos | Top Spin Southampton" },
@@ -730,15 +742,18 @@ const ALBUMS = [
     blurb: "A selection of photos from Top Spin's tournaments and social play.",
     title: "Highlights: Tournaments & Social Play | Top Spin Southampton" },
 ];
-const thumb = (id, w, h) => `https://static.wixstatic.com/media/${id}/v1/fill/w_${w},h_${h},al_c,q_75,enc_auto/${id}`;
+const isLocal = (id) => id.startsWith("img/");
+const small = (id) => id.replace(/([^/]+)$/, "t/$1");
+const PHOTO_COUNT = ALBUMS.reduce((n, a) => n + a.ids.length, 0);
+const thumb = (id, w, h) => isLocal(id) ? (w > 480 ? id : small(id)) : `https://static.wixstatic.com/media/${id}/v1/fill/w_${w},h_${h},al_c,q_75,enc_auto/${id}`;
 const albumTabs = (active) => `<nav class="album-tabs" aria-label="Albums"><a href="gallery.html"${active ? "" : ' aria-current="page"'}>All albums</a>${ALBUMS.map((a) => `<a href="gallery-${a.slug}.html"${a.slug === active ? ' aria-current="page"' : ""}>${a.name} <span>${a.ids.length}</span></a>`).join("")}</nav>`;
 const lightbox = `<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><img alt=""><p class="lb-count" aria-live="polite"></p><button class="lb-close" aria-label="Close">✕</button><button class="lb-prev" aria-label="Previous photo">‹</button><button class="lb-next" aria-label="Next photo">›</button></div>`;
 pages.push({
   file: "gallery.html", heroImg: P.league,
   title: "Gallery | Photos from Top Spin Pool and Sports Bar, Southampton",
-  description: `Photo albums from Top Spin Southampton: the Ladies Tournament, the Darts Tournament and highlights from tournaments and social play. ${GAL.length} photos.`,
+  description: `Photo albums from Top Spin Southampton: the British Heart Foundation charity darts fundraiser, the Ladies Tournament, the Darts Tournament and highlights from social play. ${PHOTO_COUNT} photos.`,
   eyebrow: "Gallery", h1: "Top Spin in pictures", heroButtons: false,
-  lead: `${GAL.length} photos across three albums. Pick one to browse.`,
+  lead: `${PHOTO_COUNT} photos across ${ALBUMS.length} albums. Pick one to browse.`,
   body: `<section class="block"><div class="wrap">
   ${albumTabs(null)}
   <div class="albums">${ALBUMS.map((a) => `<a class="album" href="gallery-${a.slug}.html">
@@ -760,8 +775,8 @@ for (const a of ALBUMS) pages.push({
   <noscript><p>Turn on JavaScript to view the photos.</p></noscript>
 </div></section>
 ${lightbox}
-<script type="application/json" id="gallery-data">${JSON.stringify(a.ids.map((id) => [`https://static.wixstatic.com/media/${id}/v1/fit/w_480,h_480,q_80,enc_auto/${id}`, `https://static.wixstatic.com/media/${id}/v1/fit/w_1600,h_1600,q_80,enc_auto/${id}`]))}</script>`,
-  ld: [{ "@context": "https://schema.org", "@type": "ImageGallery", name: `${a.name} — Top Spin Pool and Sports Bar`, description: a.blurb, numberOfItems: a.ids.length, image: a.ids.slice(0, 12).map((id) => `https://static.wixstatic.com/media/${id}`) }],
+<script type="application/json" id="gallery-data">${JSON.stringify(a.ids.map((id) => isLocal(id) ? [small(id), id] : [`https://static.wixstatic.com/media/${id}/v1/fit/w_480,h_480,q_80,enc_auto/${id}`, `https://static.wixstatic.com/media/${id}/v1/fit/w_1600,h_1600,q_80,enc_auto/${id}`]))}</script>`,
+  ld: [{ "@context": "https://schema.org", "@type": "ImageGallery", name: `${a.name} — Top Spin Pool and Sports Bar`, description: a.blurb, numberOfItems: a.ids.length, image: a.ids.slice(0, 12).map((id) => isLocal(id) ? `${SITE || LIVE}/${id}` : `https://static.wixstatic.com/media/${id}`) }],
 });
 
 // ---------- BOOK A TABLE ----------
